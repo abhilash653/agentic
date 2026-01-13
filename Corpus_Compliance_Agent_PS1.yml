@@ -1,0 +1,790 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: Corpus_Compliance_Agent_PS1
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/ollama:0.1.2@fcf107badccaf57948634ad2c557d393c3894138d83f4eb3f959e9a1d3a86512
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1767925788633-source-1767925855404-target
+      selected: false
+      source: '1767925788633'
+      sourceHandle: source
+      target: '1767925855404'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1767919010043-source-1768031515081-target
+      selected: false
+      source: '1767919010043'
+      sourceHandle: source
+      target: '1768031515081'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1768031515081-true-1767925788633-target
+      source: '1768031515081'
+      sourceHandle: 'true'
+      target: '1767925788633'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1767925855404-source-1768031854194-target
+      source: '1767925855404'
+      sourceHandle: source
+      target: '1768031854194'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1768031854194-true-1768034683400-target
+      source: '1768031854194'
+      sourceHandle: 'true'
+      target: '1768034683400'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1768031854194-780d2fe4-b783-4b9d-bad8-17c9b6cbc731-1768034683400-target
+      selected: false
+      source: '1768031854194'
+      sourceHandle: 780d2fe4-b783-4b9d-bad8-17c9b6cbc731
+      target: '1768034683400'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1768031854194-false-1768034683400-target
+      selected: false
+      source: '1768031854194'
+      sourceHandle: 'false'
+      target: '1768034683400'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 1768031854194-true-1767925477516-target
+      source: '1768031854194'
+      sourceHandle: 'true'
+      target: '1767925477516'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1767925477516-true-1768038458532-target
+      source: '1767925477516'
+      sourceHandle: 'true'
+      target: '1768038458532'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1767925477516-7b80b380-f1be-46a3-848e-49bf9ab82fd9-1768038458532-target
+      source: '1767925477516'
+      sourceHandle: 7b80b380-f1be-46a3-848e-49bf9ab82fd9
+      target: '1768038458532'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1767925477516-6b83a71f-9ebd-45d9-b083-af285fd774d6-1768262925965-target
+      source: '1767925477516'
+      sourceHandle: 6b83a71f-9ebd-45d9-b083-af285fd774d6
+      target: '1768262925965'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: User Input
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: meta_title
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: meta_title
+        - default: ''
+          hint: ''
+          label: meta_location
+          max_length: 100
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: meta_location
+        - default: NA
+          hint: ''
+          label: meta_description
+          max_length: 1000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: meta_description
+        - default: Unknown
+          hint: ''
+          label: release_rights
+          max_length: 48
+          options:
+          - Created by Me
+          - Internet
+          - Others
+          - Unknown
+          placeholder: ''
+          required: true
+          type: select
+          variable: release_rights
+        - default: ''
+          hint: ''
+          label: submission_type
+          max_length: 48
+          options:
+          - Text
+          - Image
+          - Audio
+          - Video
+          placeholder: ''
+          required: true
+          type: select
+          variable: submission_type
+        - default: ''
+          hint: ''
+          label: context_text
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: context_text
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          - audio
+          - video
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: file_upload
+          max_length: 2
+          options: []
+          placeholder: ''
+          required: true
+          type: file-list
+          variable: file_upload
+      height: 395
+      id: '1767919010043'
+      position:
+        x: -144.22568167747403
+        y: -330.95227127016494
+      positionAbsolute:
+        x: -144.22568167747403
+        y: -330.95227127016494
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 620d3852-e9c2-4c44-b414-136e1a11f621
+            value: Text
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - submission_type
+          id: 'true'
+          logical_operator: and
+        - case_id: 7b80b380-f1be-46a3-848e-49bf9ab82fd9
+          conditions:
+          - comparison_operator: is
+            id: ef9e3bbc-c188-427c-abde-7ab2f4e81172
+            value: Image
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - submission_type
+          id: 7b80b380-f1be-46a3-848e-49bf9ab82fd9
+          logical_operator: and
+        - case_id: 6b83a71f-9ebd-45d9-b083-af285fd774d6
+          conditions:
+          - comparison_operator: contains
+            id: a3e1325c-2155-41a6-aa06-cb4e8584516d
+            value: Audio
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - submission_type
+          - comparison_operator: contains
+            id: f8a073d4-40d7-4835-96aa-9b9331c02153
+            value: Video
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - submission_type
+          id: 6b83a71f-9ebd-45d9-b083-af285fd774d6
+          logical_operator: or
+        selected: false
+        title: IF/ELSE Media Type
+        type: if-else
+      height: 366
+      id: '1767925477516'
+      position:
+        x: 1456.800920464702
+        y: -10.57803811779928
+      positionAbsolute:
+        x: 1456.800920464702
+        y: -10.57803811779928
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: completion
+          name: gemma3:4b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+          edition_type: basic
+          text: "You are a Metadata Validation Officer. \nDo NOT just repeat the input\
+            \ data. You must JUDGE the data against these rules:\n\n### Rules:\n1.\
+            \ Title: Must be present and not \"Untitled\".\n2. Description: Must be\
+            \ meaningful (more than 5 words).\n3. Location: Must be valid coordinates\
+            \ or city name.\n4. Rights: Must be explicitly stated.\n\n### Instructions:\n\
+            - **Correct Typos:** Example If \"Hyderabd\" is written, fix it to \"\
+            Hyderabad\". Ensure Continent, Country, National, States, District, City,\
+            \ Towns, Mandals, Villages and regional names are corrected.\n- **Enrich\
+            \ Description:** If the description is too short (e.g., \"Good photo\"\
+            ), rewrite it to be descriptive based on the title/context.\n- **Detect\
+            \ Rubbish or garbage:** If the text makes no sense, mark status as  REJECTED.\n\
+            ### Input Data:\n1. Title: {{#1767919010043.meta_title#}}\n2. Description:\
+            \ {{#1767919010043.meta_description#}}\n3. Location: {{#1767919010043.meta_location#}}\n\
+            4. Rights: {{#1767919010043.release_rights#}}\n5. Type: {{#1767919010043.submission_type#}}\n\
+            \n### Required Output Format (JSON ONLY):\n{\n  \"status\": \"Valid\"\
+            \ | \"Fixed\" | \"Incomplete\" | \"Rejected\",\n  \"reason\": \"A short\
+            \ sentence explaining your decision\",\n  \"missing_fields\": [\"List\"\
+            , \"of\", \"issues\", \"if\", \"any\"],\n  \"original_data\": {\n      \"\
+            title\": \"The user's original title\",\n      \"description\": \"The\
+            \ user's original description\"\n  },\n  \"corrected_data\": {\n      \"\
+            title\": \"The fixed or original title\",\n      \"description\": \"The\
+            \ fixed or enriched description\"\n  }\n}"
+        selected: false
+        structured_output_enabled: false
+        title: LLM 2
+        type: llm
+        vision:
+          enabled: false
+      height: 129
+      id: '1767925788633'
+      position:
+        x: 415.3740090471524
+        y: -254.54375484771066
+      positionAbsolute:
+        x: 415.3740090471524
+        y: -254.54375484771066
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\ndef main(arg1: str) -> dict:\n    try:\n\
+          \        # 1. Clean and Parse JSON\n        clean_text = str(arg1).replace(\"\
+          ```json\", \"\").replace(\"```\", \"\").strip()\n        match = re.search(r\"\
+          \\{.*\\}\", clean_text, re.DOTALL)\n        if match:\n            clean_text\
+          \ = match.group(0)\n        \n        data = json.loads(clean_text)\n  \
+          \      \n        # 2. Extract Data\n        status = data.get(\"status\"\
+          , \"Requires Review\")\n        \n        # We capture the explanation here\n\
+          \        raw_reason = data.get(\"reason\", \"No reason provided\")\n   \
+          \     \n        # 3. Extract Corrected Data\n        corrected = data.get(\"\
+          corrected_data\", {})\n        original = data.get(\"original_data\", {})\n\
+          \        \n        final_title = corrected.get(\"title\", original.get(\"\
+          title\", \"\"))\n        final_description = corrected.get(\"description\"\
+          , original.get(\"description\", \"\"))\n\n        # 4. Logic: Highlight\
+          \ Auto-Corrections\n        if status == \"Fixed\":\n            detailed_reason\
+          \ = f\"[AUTO-CORRECTED] {raw_reason}\"\n        elif status == \"Rejected\"\
+          :\n            detailed_reason = f\"[REJECTED] {raw_reason}\"\n        else:\n\
+          \            detailed_reason = raw_reason\n\n        # 5. Return ALL Variables\
+          \ (including subjective_reason)\n        return {\n            \"ai_status\"\
+          : status,\n            \"ai_reason\": detailed_reason,            # For\
+          \ standard logging\n            \"ai_subjective_reason\": detailed_reason,\
+          \ # For your specific variable requirement\n            \"ai_corrected_title\"\
+          : final_title,\n            \"ai_corrected_description\": final_description\n\
+          \        }\n\n    except Exception as e:\n        return {\n           \
+          \ \"status\": \"FAIL\", \n            \"reason\": f\"Error: {str(e)}\",\n\
+          \            \"subjective_reason\": f\"Error: {str(e)}\",\n            \"\
+          final_title\": \"\",\n            \"final_description\": \"\"\n        }"
+        code_language: python3
+        outputs:
+          ai_corrected_description:
+            children: null
+            type: string
+          ai_corrected_title:
+            children: null
+            type: string
+          ai_reason:
+            children: null
+            type: string
+          ai_status:
+            children: null
+            type: string
+          ai_subjective_reason:
+            children: null
+            type: string
+        selected: false
+        title: Code
+        type: code
+        variables:
+        - value_selector:
+          - '1767925788633'
+          - text
+          value_type: string
+          variable: arg1
+      height: 75
+      id: '1767925855404'
+      position:
+        x: 700.4801435623558
+        y: -254.54375484771066
+      positionAbsolute:
+        x: 700.4801435623558
+        y: -254.54375484771066
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: fe31d2ea-a498-4680-8b9a-82e199e3435a
+            value: ''
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - meta_title
+          - comparison_operator: not empty
+            id: 13601f15-8fa3-4605-8bbe-07f3f4094bae
+            value: ''
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - meta_location
+          - comparison_operator: not empty
+            id: b5edcddb-0327-41a6-8872-ea9b5ce3514c
+            value: ''
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - meta_description
+          - comparison_operator: not empty
+            id: cd67ff58-091a-40fa-937a-89b9bf2bd0f4
+            value: ''
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - release_rights
+          - comparison_operator: not empty
+            id: 3c965474-f9ca-468f-ae2d-e963d0f5692d
+            value: ''
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - submission_type
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: IF/ELSE
+        type: if-else
+      height: 339
+      id: '1768031515081'
+      position:
+        x: 124.12835084974154
+        y: -299.64371007528973
+      positionAbsolute:
+        x: 124.12835084974154
+        y: -299.64371007528973
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 2ca9c09b-efbf-47c9-84a4-8a930866b122
+            value: Valid
+            varType: string
+            variable_selector:
+            - '1767925855404'
+            - ai_status
+          - comparison_operator: is
+            id: e76d556a-35e2-434c-a832-4cd0b25c4c7c
+            value: Fixed
+            varType: string
+            variable_selector:
+            - '1767925855404'
+            - ai_status
+          id: 'true'
+          logical_operator: or
+        - case_id: 780d2fe4-b783-4b9d-bad8-17c9b6cbc731
+          conditions:
+          - comparison_operator: is
+            id: 8208d72b-58f5-4d38-a83d-768f8e83aea7
+            value: Rejected
+            varType: string
+            variable_selector:
+            - '1767925855404'
+            - ai_status
+          id: 780d2fe4-b783-4b9d-bad8-17c9b6cbc731
+          logical_operator: and
+        selected: false
+        title: IF/ELSE 2
+        type: if-else
+      height: 294
+      id: '1768031854194'
+      position:
+        x: 1048.4075644276131
+        y: -254.54375484771066
+      positionAbsolute:
+        x: 1048.4075644276131
+        y: -254.54375484771066
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1767925855404'
+          - ai_status
+          value_type: string
+          variable: ai_status
+        - value_selector:
+          - '1767919010043'
+          - meta_title
+          value_type: string
+          variable: meta_title
+        - value_selector:
+          - '1767919010043'
+          - meta_location
+          value_type: string
+          variable: meta_location
+        - value_selector:
+          - '1767919010043'
+          - meta_description
+          value_type: string
+          variable: meta_description
+        - value_selector:
+          - '1767919010043'
+          - release_rights
+          value_type: string
+          variable: release_rights
+        - value_selector:
+          - '1767925855404'
+          - ai_corrected_title
+          value_type: string
+          variable: ai_corrected_title
+        - value_selector:
+          - '1767925855404'
+          - ai_corrected_description
+          value_type: string
+          variable: ai_corrected_description
+        - value_selector:
+          - '1767925855404'
+          - ai_subjective_reason
+          value_type: string
+          variable: ai_subjective_reason
+        - value_selector:
+          - '1767925855404'
+          - ai_reason
+          value_type: string
+          variable: ai_reason
+        selected: false
+        title: Accepted Output
+        type: end
+      height: 441
+      id: '1768034683400'
+      position:
+        x: 1456.800920464702
+        y: -475.8571173719529
+      positionAbsolute:
+        x: 1456.800920464702
+        y: -475.8571173719529
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: completion
+          name: gemma3:4b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+          edition_type: basic
+          text: 'Here are the chat histories between human and assistant, inside <histories></histories>
+            XML tags.
+
+
+            <histories>
+
+            {{#histories#}}
+
+            </histories>
+
+
+
+            Human: {{#sys.query#}}
+
+
+            Assistant:'
+        selected: false
+        title: LLM 2
+        type: llm
+        vision:
+          enabled: false
+      height: 129
+      id: '1768038458532'
+      position:
+        x: 1829.672278679469
+        y: 80.9104424867183
+      positionAbsolute:
+        x: 1829.672278679469
+        y: 80.9104424867183
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The audio file to be converted.
+            ja_JP: The audio file to be converted.
+            pt_BR: The audio file to be converted.
+            zh_Hans: 要转换的音频文件。
+          label:
+            en_US: Audio File
+            ja_JP: Audio File
+            pt_BR: Audio File
+            zh_Hans: 音频文件
+          llm_description: The audio file to be converted.
+          max: null
+          min: null
+          name: audio_file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: All available ASR models. You can config model in the Model Provider
+              of Settings.
+            ja_JP: All available ASR models. You can config model in the Model Provider
+              of Settings.
+            pt_BR: All available ASR models. You can config model in the Model Provider
+              of Settings.
+            zh_Hans: 所有可用的 ASR 模型。你可以在设置中的模型供应商里配置。
+          label:
+            en_US: Model
+            ja_JP: Model
+            pt_BR: Model
+            zh_Hans: Model
+          llm_description: null
+          max: null
+          min: null
+          name: model
+          options:
+          - icon: null
+            label:
+              en_US: whisper-1(langgenius/openai/openai)
+              ja_JP: whisper-1(langgenius/openai/openai)
+              pt_BR: whisper-1(langgenius/openai/openai)
+              zh_Hans: whisper-1(langgenius/openai/openai)
+            value: langgenius/openai/openai#whisper-1
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        params:
+          audio_file: ''
+          model: ''
+        plugin_id: null
+        plugin_unique_identifier: ''
+        provider_icon: /console/api/workspaces/current/tool-provider/builtin/audio/icon
+        provider_id: audio
+        provider_name: audio
+        provider_type: builtin
+        selected: false
+        title: Speech To Text
+        tool_configurations:
+          model:
+            type: constant
+            value: langgenius/openai/openai#whisper-1
+        tool_description: Convert audio file to text.
+        tool_label: Speech To Text
+        tool_name: asr
+        tool_node_version: '2'
+        tool_parameters:
+          audio_file:
+            type: variable
+            value:
+            - '1767919010043'
+            - file_upload
+        type: tool
+      height: 129
+      id: '1768262925965'
+      position:
+        x: 1829.672278679469
+        y: 247.973669705264
+      positionAbsolute:
+        x: 1829.672278679469
+        y: 247.973669705264
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -1066.0810220605583
+      y: 318.06206265068806
+      zoom: 0.9422807932170284
+  rag_pipeline_variables: []
