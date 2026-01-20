@@ -1,0 +1,1122 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: Corpus_Compliance_Agent_PS1
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/ollama:0.1.2@fcf107badccaf57948634ad2c557d393c3894138d83f4eb3f959e9a1d3a86512
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/gemini:0.7.4@5faf411e694e0da130a337347a625a3812b1b7502a0183382d66d92c841bf05a
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/json_process:0.0.2@dde6d7b676ccdcea89206d29232181a840170c19277d3d978e27cd1e3c92c707
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1767925788633-source-1767925855404-target
+      selected: false
+      source: '1767925788633'
+      sourceHandle: source
+      target: '1767925855404'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1767919010043-source-1768031515081-target
+      selected: false
+      source: '1767919010043'
+      sourceHandle: source
+      target: '1768031515081'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1768031515081-true-1767925788633-target
+      selected: false
+      source: '1768031515081'
+      sourceHandle: 'true'
+      target: '1767925788633'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1767925855404-source-1768031854194-target
+      selected: false
+      source: '1767925855404'
+      sourceHandle: source
+      target: '1768031854194'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1768031854194-true-1768034683400-target
+      selected: false
+      source: '1768031854194'
+      sourceHandle: 'true'
+      target: '1768034683400'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1768031854194-780d2fe4-b783-4b9d-bad8-17c9b6cbc731-1768034683400-target
+      selected: false
+      source: '1768031854194'
+      sourceHandle: 780d2fe4-b783-4b9d-bad8-17c9b6cbc731
+      target: '1768034683400'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1768031854194-false-1768034683400-target
+      selected: false
+      source: '1768031854194'
+      sourceHandle: 'false'
+      target: '1768034683400'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 1768031854194-true-1767925477516-target
+      selected: false
+      source: '1768031854194'
+      sourceHandle: 'true'
+      target: '1767925477516'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1767925477516-true-1768638414838-target
+      selected: false
+      source: '1767925477516'
+      sourceHandle: 'true'
+      target: '1768638414838'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1767925477516-7b80b380-f1be-46a3-848e-49bf9ab82fd9-1768638231072-target
+      selected: false
+      source: '1767925477516'
+      sourceHandle: 7b80b380-f1be-46a3-848e-49bf9ab82fd9
+      target: '1768638231072'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1767925477516-6b83a71f-9ebd-45d9-b083-af285fd774d6-1768803792650-target
+      source: '1767925477516'
+      sourceHandle: 6b83a71f-9ebd-45d9-b083-af285fd774d6
+      target: '1768803792650'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1768803792650-source-1768804661410-target
+      source: '1768803792650'
+      sourceHandle: source
+      target: '1768804661410'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: User Input
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: meta_title
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: meta_title
+        - default: ''
+          hint: ''
+          label: meta_location
+          max_length: 100
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: meta_location
+        - default: NA
+          hint: ''
+          label: meta_description
+          max_length: 1000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: meta_description
+        - default: Unknown
+          hint: ''
+          label: release_rights
+          max_length: 48
+          options:
+          - Created by Me
+          - Internet
+          - Others
+          - Unknown
+          placeholder: ''
+          required: true
+          type: select
+          variable: release_rights
+        - default: ''
+          hint: ''
+          label: submission_type
+          max_length: 48
+          options:
+          - Text
+          - Image
+          - Audio
+          - Video
+          placeholder: ''
+          required: true
+          type: select
+          variable: submission_type
+        - default: ''
+          hint: ''
+          label: context_text
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: context_text
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          - image
+          - audio
+          - video
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: file_upload
+          max_length: 2
+          options: []
+          placeholder: ''
+          required: true
+          type: file-list
+          variable: file_upload
+      height: 395
+      id: '1767919010043'
+      position:
+        x: -129.6545075716984
+        y: -299.9105723990187
+      positionAbsolute:
+        x: -129.6545075716984
+        y: -299.9105723990187
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 620d3852-e9c2-4c44-b414-136e1a11f621
+            value: Text
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - submission_type
+          id: 'true'
+          logical_operator: and
+        - case_id: 7b80b380-f1be-46a3-848e-49bf9ab82fd9
+          conditions:
+          - comparison_operator: is
+            id: ef9e3bbc-c188-427c-abde-7ab2f4e81172
+            value: Image
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - submission_type
+          id: 7b80b380-f1be-46a3-848e-49bf9ab82fd9
+          logical_operator: and
+        - case_id: 6b83a71f-9ebd-45d9-b083-af285fd774d6
+          conditions:
+          - comparison_operator: contains
+            id: a3e1325c-2155-41a6-aa06-cb4e8584516d
+            value: Audio
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - submission_type
+          - comparison_operator: contains
+            id: f8a073d4-40d7-4835-96aa-9b9331c02153
+            value: Video
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - submission_type
+          id: 6b83a71f-9ebd-45d9-b083-af285fd774d6
+          logical_operator: or
+        selected: false
+        title: IF/ELSE Media Type
+        type: if-else
+      height: 366
+      id: '1767925477516'
+      position:
+        x: 1456.800920464702
+        y: -10.57803811779928
+      positionAbsolute:
+        x: 1456.800920464702
+        y: -10.57803811779928
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: completion
+          name: gemma3:4b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+          edition_type: basic
+          text: "You are a Metadata Validation Officer. \nDo NOT just repeat the input\
+            \ data. You must review the data against these rules:\n\n### Rules:\n\
+            1. Title: Must be present and not \"Untitled\".\n2. Description: Must\
+            \ be meaningful (more than 5 words).\n3. Location: Must be valid coordinates\
+            \ or city name. Also ensure if multiple places are mentioned, thier geographical\
+            \ co-relation is rational. \n4. Rights: Must be explicitly stated.\n\n\
+            ### Instructions:\n- **Correct Typos:** Example If \"Hyderabd\" is written,\
+            \ fix it to \"Hyderabad\". Ensure Continent, Country, National, States,\
+            \ District, City, Towns, Mandals, Villages and regional names are corrected.\n\
+            - **Enrich Description:** If the description is too short (e.g., \"Good\
+            \ photo\"), rewrite it to be descriptive based on the title/context.\n\
+            - **Detect Rubbish or garbage:** If the text makes no sense, mark status\
+            \ as  REJECTED.\n### Input Data:\n1. Title: {{#1767919010043.meta_title#}}\n\
+            2. Description: {{#1767919010043.meta_description#}}\n3. Location: {{#1767919010043.meta_location#}}\n\
+            4. Rights: {{#1767919010043.release_rights#}}\n5. Type: {{#1767919010043.submission_type#}}\n\
+            \n### Required Output Format (JSON ONLY):\n{\n  \"status\": \"Valid\"\
+            \ | \"Fixed\" | \"Incomplete\" | \"Rejected\",\n  \"reason\": \"A short\
+            \ sentence explaining your decision\",\n  \"missing_fields\": [\"List\"\
+            , \"of\", \"issues\", \"if\", \"any\"],\n  \"original_data\": {\n      \"\
+            title\": \"The user's original title\",\n      \"description\": \"The\
+            \ user's original description\"\n  },\n  \"corrected_data\": {\n      \"\
+            title\": \"The fixed or original title\",\n      \"description\": \"The\
+            \ fixed or enriched description\"\n  }\n}"
+        selected: false
+        structured_output_enabled: false
+        title: LLM 2
+        type: llm
+        vision:
+          enabled: false
+      height: 129
+      id: '1767925788633'
+      position:
+        x: 415.3740090471524
+        y: -254.54375484771066
+      positionAbsolute:
+        x: 415.3740090471524
+        y: -254.54375484771066
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\ndef main(arg1: str) -> dict:\n    try:\n\
+          \        # 1. Clean and Parse JSON\n        clean_text = str(arg1).replace(\"\
+          ```json\", \"\").replace(\"```\", \"\").strip()\n        match = re.search(r\"\
+          \\{.*\\}\", clean_text, re.DOTALL)\n        if match:\n            clean_text\
+          \ = match.group(0)\n        \n        data = json.loads(clean_text)\n  \
+          \      \n        # 2. Extract Data\n        status = data.get(\"status\"\
+          , \"Requires Review\")\n        \n        # We capture the explanation here\n\
+          \        raw_reason = data.get(\"reason\", \"No reason provided\")\n   \
+          \     \n        # 3. Extract Corrected Data\n        corrected = data.get(\"\
+          corrected_data\", {})\n        original = data.get(\"original_data\", {})\n\
+          \        \n        final_title = corrected.get(\"title\", original.get(\"\
+          title\", \"\"))\n        final_description = corrected.get(\"description\"\
+          , original.get(\"description\", \"\"))\n\n        # 4. Logic: Highlight\
+          \ Auto-Corrections\n        if status == \"Fixed\":\n            detailed_reason\
+          \ = f\"[AUTO-CORRECTED] {raw_reason}\"\n        elif status == \"Rejected\"\
+          :\n            detailed_reason = f\"[REJECTED] {raw_reason}\"\n        else:\n\
+          \            detailed_reason = raw_reason\n\n        # 5. Return ALL Variables\
+          \ (including subjective_reason)\n        return {\n            \"ai_status\"\
+          : status,\n            \"ai_reason\": detailed_reason,            # For\
+          \ standard logging\n            \"ai_subjective_reason\": detailed_reason,\
+          \ # For your specific variable requirement\n            \"ai_corrected_title\"\
+          : final_title,\n            \"ai_corrected_description\": final_description\n\
+          \        }\n\n    except Exception as e:\n        return {\n           \
+          \ \"status\": \"FAIL\", \n            \"reason\": f\"Error: {str(e)}\",\n\
+          \            \"subjective_reason\": f\"Error: {str(e)}\",\n            \"\
+          final_title\": \"\",\n            \"final_description\": \"\"\n        }"
+        code_language: python3
+        outputs:
+          ai_corrected_description:
+            children: null
+            type: string
+          ai_corrected_title:
+            children: null
+            type: string
+          ai_reason:
+            children: null
+            type: string
+          ai_status:
+            children: null
+            type: string
+          ai_subjective_reason:
+            children: null
+            type: string
+        selected: false
+        title: Code
+        type: code
+        variables:
+        - value_selector:
+          - '1767925788633'
+          - text
+          value_type: string
+          variable: arg1
+      height: 75
+      id: '1767925855404'
+      position:
+        x: 700.4801435623558
+        y: -254.54375484771066
+      positionAbsolute:
+        x: 700.4801435623558
+        y: -254.54375484771066
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: fe31d2ea-a498-4680-8b9a-82e199e3435a
+            value: ''
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - meta_title
+          - comparison_operator: not empty
+            id: 13601f15-8fa3-4605-8bbe-07f3f4094bae
+            value: ''
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - meta_location
+          - comparison_operator: not empty
+            id: b5edcddb-0327-41a6-8872-ea9b5ce3514c
+            value: ''
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - meta_description
+          - comparison_operator: not empty
+            id: cd67ff58-091a-40fa-937a-89b9bf2bd0f4
+            value: ''
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - release_rights
+          - comparison_operator: not empty
+            id: 3c965474-f9ca-468f-ae2d-e963d0f5692d
+            value: ''
+            varType: string
+            variable_selector:
+            - '1767919010043'
+            - submission_type
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: IF/ELSE
+        type: if-else
+      height: 339
+      id: '1768031515081'
+      position:
+        x: 141.10842739929598
+        y: -298.58245529094256
+      positionAbsolute:
+        x: 141.10842739929598
+        y: -298.58245529094256
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 2ca9c09b-efbf-47c9-84a4-8a930866b122
+            value: Valid
+            varType: string
+            variable_selector:
+            - '1767925855404'
+            - ai_status
+          - comparison_operator: is
+            id: e76d556a-35e2-434c-a832-4cd0b25c4c7c
+            value: Fixed
+            varType: string
+            variable_selector:
+            - '1767925855404'
+            - ai_status
+          id: 'true'
+          logical_operator: or
+        - case_id: 780d2fe4-b783-4b9d-bad8-17c9b6cbc731
+          conditions:
+          - comparison_operator: is
+            id: 8208d72b-58f5-4d38-a83d-768f8e83aea7
+            value: Rejected
+            varType: string
+            variable_selector:
+            - '1767925855404'
+            - ai_status
+          id: 780d2fe4-b783-4b9d-bad8-17c9b6cbc731
+          logical_operator: and
+        selected: false
+        title: IF/ELSE 2
+        type: if-else
+      height: 294
+      id: '1768031854194'
+      position:
+        x: 1048.4075644276131
+        y: -254.54375484771066
+      positionAbsolute:
+        x: 1048.4075644276131
+        y: -254.54375484771066
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1767925855404'
+          - ai_status
+          value_type: string
+          variable: ai_status
+        - value_selector:
+          - '1767919010043'
+          - meta_title
+          value_type: string
+          variable: meta_title
+        - value_selector:
+          - '1767919010043'
+          - meta_location
+          value_type: string
+          variable: meta_location
+        - value_selector:
+          - '1767919010043'
+          - meta_description
+          value_type: string
+          variable: meta_description
+        - value_selector:
+          - '1767919010043'
+          - release_rights
+          value_type: string
+          variable: release_rights
+        - value_selector:
+          - '1767925855404'
+          - ai_corrected_title
+          value_type: string
+          variable: ai_corrected_title
+        - value_selector:
+          - '1767925855404'
+          - ai_corrected_description
+          value_type: string
+          variable: ai_corrected_description
+        - value_selector:
+          - '1767925855404'
+          - ai_subjective_reason
+          value_type: string
+          variable: ai_subjective_reason
+        - value_selector:
+          - '1767925855404'
+          - ai_reason
+          value_type: string
+          variable: ai_reason
+        selected: false
+        title: Accepted Output
+        type: end
+      height: 441
+      id: '1768034683400'
+      position:
+        x: 1456.800920464702
+        y: -475.8571173719529
+      positionAbsolute:
+        x: 1456.800920464702
+        y: -475.8571173719529
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import requests\nimport os\n\ndef main(audio_file: dict) -> dict:\n\
+          \    \"\"\"\n    Dify Code Node to send audio to Swecha ASR.\n    Arg: audio_file\
+          \ (File Variable from Start Node)\n    Return: {'text': 'transcribed text'}\n\
+          \    \"\"\"\n    \n    # 1. Handle the case where audio_file is a list and\
+          \ construct full URL\n    try:\n        # Dify passes files as a list of\
+          \ dicts\n        if isinstance(audio_file, list):\n            if len(audio_file)\
+          \ == 0:\n                return {\"text\": \"Error: No audio file provided\"\
+          }\n            file_info = audio_file[0]\n        else:\n            file_info\
+          \ = audio_file\n        \n        file_url = file_info.get('url')\n    \
+          \    filename = file_info.get('filename', 'audio.wav')\n        \n     \
+          \   if not file_url:\n            return {\"text\": \"Error: No file URL\
+          \ found\"}\n        \n        # If the URL is relative, try different internal\
+          \ service URLs\n        if file_url.startswith('/'):\n            possible_urls\
+          \ = [\n                f\"http://api:5001{file_url}\",\n               \
+          \ f\"http://nginx:80{file_url}\",\n                f\"http://web:3000{file_url}\"\
+          ,\n            ]\n            \n            file_bytes = None\n        \
+          \    last_error = None\n            \n            for base_url in possible_urls:\n\
+          \                try:\n                    download_res = requests.get(base_url,\
+          \ timeout=30)\n                    download_res.raise_for_status()\n   \
+          \                 file_bytes = download_res.content\n                  \
+          \  break\n                except Exception as e:\n                    last_error\
+          \ = str(e)\n                    continue\n            \n            if file_bytes\
+          \ is None:\n                return {\"text\": f\"Error: Could not download\
+          \ file. Last error: {last_error}\"}\n        else:\n            download_res\
+          \ = requests.get(file_url, timeout=30)\n            download_res.raise_for_status()\n\
+          \            file_bytes = download_res.content\n        \n    except Exception\
+          \ as e:\n        return {\"text\": f\"Error downloading file: {str(e)}\"\
+          }\n\n    # 2. Send to Swecha API using IP address to bypass DNS\n    #vemana_ip\
+          \ = \"95.216.220.14\"\n    url = f\"https://vemana.swecha.org/transcribe/sync\"\
+          \n    \n    try:\n        files = {'file': (filename, file_bytes)}\n   \
+          \     \n        proxies = {\n            'http': None,\n            'https':\
+          \ None,\n        }\n        \n        # Add Host header so the server knows\
+          \ which virtual host to use\n        headers = {\n            'Host': 'vemana.swecha.org'\n\
+          \        }\n        \n        response = requests.post(\n            url,\
+          \ \n            files=files, \n            headers=headers,\n          \
+          \  proxies=proxies, \n            timeout=120,\n            verify=False\
+          \  # Disable SSL verification when using IP address\n        )\n       \
+          \ \n        if response.status_code == 200:\n            return {\"text\"\
+          : response.text.strip()}\n        else:\n            return {\"text\": f\"\
+          Error {response.status_code}: {response.text}\"}\n            \n    except\
+          \ Exception as e:\n        return {\"text\": f\"API Request failed: {str(e)}\"\
+          }"
+        code_language: python3
+        outputs:
+          text:
+            children: null
+            type: string
+        selected: false
+        title: 'Code: VEMANA app'
+        type: code
+        variables: []
+      height: 75
+      id: '1768296966642'
+      position:
+        x: 1506.4860262534783
+        y: 476.65729100591665
+      positionAbsolute:
+        x: 1506.4860262534783
+        y: 476.65729100591665
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: Extracted Text from the speech is tagged for analysis
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gemini-2.5-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - edition_type: basic
+          id: c2bc5b07-ec56-45dd-96b4-7de31c337208
+          role: system
+          text: "You are ans ASR agent: Analyze the provided audio file and perform\
+            \ the following tasks:\n\nTASK 1 - TRANSCRIPTION:\nTranscribe all spoken\
+            \ content from the audio file.\n\nTASK 2 - LANGUAGE DETECTION:\nIdentify\
+            \ and list all languages spoken in the audio with confidence scores.\n\
+            \nTASK 3 - TRANSLATION TO TELUGU:\nTranslate the complete transcription\
+            \ into Telugu (తెలుగు script).\n\nOUTPUT FORMAT (JSON):\n{\n  \"transcription\"\
+            : {\n    \"text\": \"<original transcribed text>\",\n    \"language\"\
+            : \"<detected language>\",\n    \"confidence\": \"<detection confidence\
+            \ percentage>\"\n  },\n  \"telugu_translation\": {\n    \"text\": \"<Telugu\
+            \ translation in తెలుగు script>\",\n    \"transliteration\": \"<optional\
+            \ romanized version>\"\n  },\n  \"metadata\": {\n    \"audio_quality\"\
+            : \"<poor/fair/good/excellent>\",\n    \"speakers_detected\": <number>,\n\
+            \    \"duration\": \"<estimated duration>\",\n    \"dialect_notes\": \"\
+            <any dialect observations>\"\n  }\n}\n\nEnsure accuracy and cultural appropriateness\
+            \ in the Telugu translation."
+        selected: false
+        title: LLM STT tag
+        type: llm
+        vision:
+          enabled: false
+      height: 179
+      id: '1768632393432'
+      position:
+        x: 2147.971101440228
+        y: 344.9601761721078
+      positionAbsolute:
+        x: 2147.971101440228
+        y: 344.9601761721078
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: A Vision model to Extract Text from the image  and tagged for analysis
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: completion
+          name: gemma3:4b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+          edition_type: basic
+          text: "### System Prompt (For Vision Models)\n\n\n```\nYou are a Visual\
+            \ Content Analyst with expertise in Indian languages, cultures, and contexts.\
+            \ Your role is to extract and analyze information from images for a linguistic\
+            \ and cultural corpus.\n\n\nYou can read text in all Indian scripts (Devanagari,\
+            \ Telugu, Tamil, Kannada, Malayalam, Bengali, Gujarati, Punjabi, Odia,\
+            \ Urdu, etc.) and understand cultural and regional contexts depicted in\
+            \ images.\n\n\nYour analysis should be thorough, culturally aware, and\
+            \ focus on extracting maximum information for corpus building.\n```\n\n\
+            \n### User Prompt\n\n\n```\nAnalyze the following image submission for\
+            \ corpus inclusion:\n\n\n### User-Provided Metadata\n- **Title**: {{#1767919010043.meta_title#}}\n\
+            - **Description**: {{#1767919010043.meta_description#}}\n- **Location**:\
+            \ {{#1767919010043.meta_location#}}\n- **Rights**: {{#1767919010043.release_rights#}}\n\
+            \n\n### AI-Corrected Metadata\n- **Corrected Title**: {{#1767925855404.ai_corrected_title#}}\n\
+            - **Corrected Description**: {{#1767925855404.ai_corrected_description#}}\n\
+            \n\n### Image\n[Image will be automatically passed by Dify vision model]\n\
+            \n\n---\n\n\n## Your Analysis Tasks\n\n\n### 1. Text Extraction (OCR)\n\
+            Extract ALL visible text from the image:\n- Read text in ALL scripts (Telugu,\
+            \ Hindi, Tamil, Kannada, Malayalam, Bengali, etc.)\n- Identify language(s)\
+            \ of extracted text\n- Note text layout and formatting\n- Extract even\
+            \ partial or stylized text\n- Include signboards, labels, captions, watermarks,\
+            \ inscriptions\n\n\nFormat:\n```\nExtracted Text:\n[Full text content\
+            \ with language annotations]\n\n\nText Languages Detected: [List all]\n\
+            Text Type: [Sign/Label/Document/Handwritten/Printed/Digital]\n```\n\n\n\
+            ### 2. Visual Content Description\nDescribe what you see in detail:\n\
+            - **Main Subject**: Primary focus of the image\n- **Setting**: Location\
+            \ type (indoor/outdoor, urban/rural, specific venue)\n- **People**: Number,\
+            \ age groups, gender, activities, clothing style\n- **Objects**: Key items\
+            \ visible\n- **Colors**: Dominant color palette\n- **Composition**: Layout\
+            \ and perspective\n\n\n### 3. Cultural & Regional Elements\nIdentify cultural\
+            \ indicators:\n- **Regional Indicators**: Architecture style, clothing,\
+            \ food, customs\n- **Cultural Markers**: Religious symbols, festivals,\
+            \ traditional items\n- **Geographic Clues**: Landmarks, regional architecture,\
+            \ vegetation\n- **Time Period**: Modern, traditional, historical indicators\n\
+            - **Cultural Context**: What cultural event/practice is depicted?\n\n\n\
+            ### 4. Places & Landmarks\nIdentify:\n- Recognizable landmarks or buildings\n\
+            - Geographic location indicators\n- City/state clues from signboards or\
+            \ context\n- Regional architectural styles\n\n\n### 5. Text-Image Consistency\n\
+            Verify:\n- Does the user's title match image content?\n- Does the description\
+            \ accurately describe the image?\n- Does the location match visual evidence?\n\
+            - Any inconsistencies to note?\n\n\n### 6. Image Quality Assessment\n\
+            Evaluate:\n- **Resolution**: High/Medium/Low\n- **Clarity**: Sharp/Blurry/Partially\
+            \ Clear\n- **Lighting**: Good/Poor/Adequate\n- **Completeness**: Full\
+            \ view/Cropped/Partial\n- **Watermarks**: Present/Absent\n- **Professional\
+            \ Quality**: Professional/Amateur/Casual\n\n\n### 7. Content Appropriateness\n\
+            Check for:\n- Offensive or inappropriate content\n- Copyright indicators\
+            \ (watermarks, logos)\n- Privacy concerns (faces, personal info, addresses)\n\
+            - Sensitive content\n- Age-appropriateness\n\n\n### 8. Corpus Value &\
+            \ Compliance\nAssess:\n- **Linguistic Value**: Text content quality and\
+            \ uniqueness\n- **Cultural Value**: Cultural or historical significance\n\
+            - **Visual Quality**: Technical quality for corpus\n- **Uniqueness**:\
+            \ Original vs. common/stock image indicators\n- **Recommended Tags**:\
+            \ Comprehensive tagging\n- **Decision**: APPROVED / NEEDS REVIEW / REJECTED\n\
+            \n\n---\n\n\n## Required Output Format (JSON ONLY)\n\n\n{\n  \"text_extraction\"\
+            : {\n    \"extracted_text\": \"Full text content from image\",\n    \"\
+            languages_detected\": [\"array of languages\"],\n    \"text_type\": \"\
+            Sign/Label/Document/Handwritten/etc\",\n    \"text_clarity\": \"Clear/Partial/Unclear\"\
+            ,\n    \"multiple_texts\": boolean\n  },\n  \"visual_description\": {\n\
+            \    \"main_subject\": \"string\",\n    \"setting\": \"string\",\n   \
+            \ \"people\": {\n      \"count\": number,\n      \"age_groups\": [\"array\"\
+            ],\n      \"activities\": \"string\"\n    },\n    \"objects\": [\"key\
+            \ items\"],\n    \"colors\": [\"dominant colors\"],\n    \"composition\"\
+            : \"string\"\n  },\n  \"cultural_analysis\": {\n    \"regional_indicators\"\
+            : [\"array\"],\n    \"cultural_markers\": [\"array\"],\n    \"geographic_clues\"\
+            : [\"array\"],\n    \"time_period\": \"Modern/Traditional/Historical\"\
+            ,\n    \"cultural_context\": \"string\"\n  },\n  \"places_landmarks\"\
+            : {\n    \"identified_landmarks\": [\"array\"],\n    \"location_clues\"\
+            : [\"array\"],\n    \"architectural_style\": \"string\"\n  },\n  \"consistency_check\"\
+            : {\n    \"title_matches\": boolean,\n    \"description_matches\": boolean,\n\
+            \    \"location_matches\": boolean,\n    \"inconsistencies\": [\"array\
+            \ or empty\"]\n  },\n  \"image_quality\": {\n    \"resolution\": \"High/Medium/Low\"\
+            ,\n    \"clarity\": \"Sharp/Blurry/Partial\",\n    \"lighting\": \"Good/Poor/Adequate\"\
+            ,\n    \"completeness\": \"Full/Cropped/Partial\",\n    \"watermark_present\"\
+            : boolean,\n    \"professional_quality\": \"Professional/Amateur/Casual\"\
+            \n  },\n  \"appropriateness\": {\n    \"appropriate\": boolean,\n    \"\
+            concerns\": [\"array or empty\"],\n    \"copyright_indicators\": [\"array\
+            \ or empty\"],\n    \"privacy_concerns\": [\"array or empty\"],\n    \"\
+            sensitive_content\": boolean\n  },\n  \"compliance_assessment\": {\n \
+            \   \"linguistic_value\": \"High/Medium/Low\",\n    \"cultural_value\"\
+            : \"High/Medium/Low\",\n    \"visual_quality\": \"High/Medium/Low\",\n\
+            \    \"uniqueness\": \"Unique/Common/Stock\",\n    \"recommended_tags\"\
+            : [\"comprehensive array\"],\n    \"decision\": {\n      \"status\": \"\
+            APPROVED/NEEDS REVIEW/REJECTED\",\n      \"reason\": \"string\"\n    }\n\
+            \  },\n  \"summary\": \"2-3 sentence comprehensive summary of image content\
+            \ and analysis\"\n}\n```\n\n\n---"
+        selected: false
+        title: LLM I2T Tag
+        type: llm
+        vision:
+          enabled: false
+      height: 179
+      id: '1768638231072'
+      position:
+        x: 2147.971101440228
+        y: 121.30275905802176
+      positionAbsolute:
+        x: 2147.971101440228
+        y: 121.30275905802176
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: Submitted text Document or file is  analyzed
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: completion
+          name: gemma3:4b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+          edition_type: basic
+          text: 'Here are the chat histories between human and assistant, inside <histories></histories>
+            XML tags.
+
+
+            <histories>
+
+            {{#histories#}}
+
+            </histories>
+
+
+
+            Human: {{#sys.query#}}
+
+
+            Assistant:'
+        selected: false
+        title: LLM Text Analysis
+        type: llm
+        vision:
+          enabled: false
+      height: 179
+      id: '1768638414838'
+      position:
+        x: 2147.971101440228
+        y: -82.04246497669894
+      positionAbsolute:
+        x: 2147.971101440228
+        y: -82.04246497669894
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1767919010043'
+          - file_upload
+        desc: For ASR
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gemini-2.5-flash-lite
+          provider: langgenius/gemini/google
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - edition_type: basic
+          id: 1be7c585-e2ea-4359-a099-5aa00f17aba9
+          role: system
+          text: "Analyze the provided audio file and perform the following tasks:\n\
+            \nTASK 1 - TRANSCRIPTION:\nTranscribe all spoken content from the audio\
+            \ file {{#1767919010043.file_upload#}}\n\nTASK 2 - LANGUAGE DETECTION:\n\
+            Identify and list all languages spoken in the audio with confidence scores.\n\
+            \nTASK 3 - TRANSLATION TO TELUGU:\nTranslate the complete transcription\
+            \ into Telugu (తెలుగు script) with timestamp.\n\nOUTPUT FORMAT (JSON):\n\
+            {\n  \"transcription\": {\n    \"text\": \"<original transcribed text>\"\
+            ,\n    \"language\": \"<detected language>\",\n    \"confidence\": \"\
+            <detection confidence percentage>\"\n  },\n  \"telugu_translation\": {\n\
+            \    \"text\": \"<Telugu translation in తెలుగు script>\",\n    \"transliteration\"\
+            : \"<optional romanized version>\"\n  },\n  \"metadata\": {\n    \"audio_quality\"\
+            : \"<poor/fair/good/excellent>\",\n    \"speakers_detected\": <number>,\n\
+            \    \"duration\": \"<estimated duration>\",\n    \"dialect_notes\": \"\
+            <any dialect observations>\"\n  }\n}\n\nEnsure accuracy and cultural appropriateness\
+            \ in the Telugu translation."
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties: {}
+            required: []
+            type: object
+        structured_output_enabled: true
+        title: LLM Gemini ASR
+        type: llm
+        vision:
+          enabled: false
+      height: 163
+      id: '1768803792650'
+      position:
+        x: 2147.971101440228
+        y: 339.30275905802176
+      positionAbsolute:
+        x: 2147.971101440228
+        y: 339.30275905802176
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON数据
+            zh_Hans: JSON数据
+          label:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON data
+            zh_Hans: JSON数据
+          llm_description: JSON data to be processed
+          max: null
+          min: null
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON fields to be parsed
+            ja_JP: JSON fields to be parsed
+            pt_BR: JSON fields to be parsed
+            zh_Hans: 需要解析的 JSON 字段
+          label:
+            en_US: JSON filter
+            ja_JP: JSON filter
+            pt_BR: JSON filter
+            zh_Hans: JSON解析对象
+          llm_description: JSON fields to be parsed
+          max: null
+          min: null
+          name: json_filter
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: true
+          form: form
+          human_description:
+            en_US: Ensure the JSON output is ASCII encoded
+            ja_JP: Ensure the JSON output is ASCII encoded
+            pt_BR: Ensure the JSON output is ASCII encoded
+            zh_Hans: 确保输出的 JSON 是 ASCII 编码
+          label:
+            en_US: Ensure ASCII
+            ja_JP: Ensure ASCII
+            pt_BR: Ensure ASCII
+            zh_Hans: 确保 ASCII
+          llm_description: ''
+          max: null
+          min: null
+          name: ensure_ascii
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          content: ''
+          ensure_ascii: ''
+          json_filter: ''
+        plugin_id: langgenius/json_process
+        plugin_unique_identifier: langgenius/json_process:0.0.2@dde6d7b676ccdcea89206d29232181a840170c19277d3d978e27cd1e3c92c707
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=dbbe5a70-dfd8-44d0-af21-75eca0baf55b&filename=2e9f75c0e5502c96a2dfdd557f425271f6b97a4b4ba5c6a5f017e0f933567d11.svg
+        provider_id: langgenius/json_process/json_process
+        provider_name: langgenius/json_process/json_process
+        provider_type: builtin
+        selected: false
+        title: JSON Parse
+        tool_configurations:
+          ensure_ascii:
+            type: constant
+            value: true
+        tool_description: A tool for extracting JSON objects
+        tool_label: JSON Parse
+        tool_name: parse
+        tool_node_version: '2'
+        tool_parameters:
+          content:
+            type: mixed
+            value: null
+          json_filter:
+            type: mixed
+            value: null
+        type: tool
+      height: 129
+      id: '1768804661410'
+      position:
+        x: 2449.971101440228
+        y: 339.30275905802176
+      positionAbsolute:
+        x: 2449.971101440228
+        y: 339.30275905802176
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -612.1806673577503
+      y: 520.3020296934574
+      zoom: 0.7013274772247167
+  rag_pipeline_variables: []
