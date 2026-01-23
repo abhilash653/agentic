@@ -3,7 +3,7 @@ app:
   icon: 🤖
   icon_background: '#FFEAD5'
   mode: workflow
-  name: Corpus_Compliance_Agent_PS1
+  name: Corpus_Compliance_Agent
   use_icon_as_answer_icon: false
 dependencies:
 - current_identifier: null
@@ -15,11 +15,6 @@ dependencies:
   type: marketplace
   value:
     marketplace_plugin_unique_identifier: langgenius/gemini:0.7.4@5faf411e694e0da130a337347a625a3812b1b7502a0183382d66d92c841bf05a
-    version: null
-- current_identifier: null
-  type: marketplace
-  value:
-    marketplace_plugin_unique_identifier: langgenius/json_process:0.0.2@dde6d7b676ccdcea89206d29232181a840170c19277d3d978e27cd1e3c92c707
     version: null
 kind: app
 version: 0.5.0
@@ -199,26 +194,83 @@ workflow:
       type: custom
       zIndex: 0
     - data:
-        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1768831083363-source-1768034683400-target
+      selected: false
+      source: '1768831083363'
+      sourceHandle: source
+      target: '1768034683400'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1767925477516-false-1768296966642-target
+      selected: false
+      source: '1767925477516'
+      sourceHandle: 'false'
+      target: '1768296966642'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1768638231072-source-1768034683400-target
+      selected: false
+      source: '1768638231072'
+      sourceHandle: source
+      target: '1768034683400'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1768638414838-source-1768034683400-target
+      selected: false
+      source: '1768638414838'
+      sourceHandle: source
+      target: '1768034683400'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
         isInLoop: false
         sourceType: if-else
         targetType: llm
-      id: 1767925477516-6b83a71f-9ebd-45d9-b083-af285fd774d6-1768803792650-target
+      id: 1767925477516-false-1769164655496-target
       source: '1767925477516'
-      sourceHandle: 6b83a71f-9ebd-45d9-b083-af285fd774d6
+      sourceHandle: 'false'
+      target: '1769164655496'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1767925477516-false-1768803792650-target
+      source: '1767925477516'
+      sourceHandle: 'false'
       target: '1768803792650'
       targetHandle: target
       type: custom
       zIndex: 0
     - data:
-        isInIteration: false
         isInLoop: false
         sourceType: llm
-        targetType: tool
-      id: 1768803792650-source-1768804661410-target
+        targetType: code
+      id: 1768803792650-source-1768831083363-target
       source: '1768803792650'
       sourceHandle: source
-      target: '1768804661410'
+      target: '1768831083363'
       targetHandle: target
       type: custom
       zIndex: 0
@@ -311,11 +363,11 @@ workflow:
       height: 395
       id: '1767919010043'
       position:
-        x: -129.6545075716984
-        y: -299.9105723990187
+        x: 0
+        y: 0
       positionAbsolute:
-        x: -129.6545075716984
-        y: -299.9105723990187
+        x: 0
+        y: 0
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -369,11 +421,11 @@ workflow:
       height: 366
       id: '1767925477516'
       position:
-        x: 1456.800920464702
-        y: -10.57803811779928
+        x: 1727.1428571428569
+        y: 356.4285714285714
       positionAbsolute:
-        x: 1456.800920464702
-        y: -10.57803811779928
+        x: 1727.1428571428569
+        y: 356.4285714285714
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -397,23 +449,25 @@ workflow:
             \ be meaningful (more than 5 words).\n3. Location: Must be valid coordinates\
             \ or city name. Also ensure if multiple places are mentioned, thier geographical\
             \ co-relation is rational. \n4. Rights: Must be explicitly stated.\n\n\
-            ### Instructions:\n- **Correct Typos:** Example If \"Hyderabd\" is written,\
-            \ fix it to \"Hyderabad\". Ensure Continent, Country, National, States,\
-            \ District, City, Towns, Mandals, Villages and regional names are corrected.\n\
-            - **Enrich Description:** If the description is too short (e.g., \"Good\
-            \ photo\"), rewrite it to be descriptive based on the title/context.\n\
-            - **Detect Rubbish or garbage:** If the text makes no sense, mark status\
-            \ as  REJECTED.\n### Input Data:\n1. Title: {{#1767919010043.meta_title#}}\n\
-            2. Description: {{#1767919010043.meta_description#}}\n3. Location: {{#1767919010043.meta_location#}}\n\
-            4. Rights: {{#1767919010043.release_rights#}}\n5. Type: {{#1767919010043.submission_type#}}\n\
-            \n### Required Output Format (JSON ONLY):\n{\n  \"status\": \"Valid\"\
-            \ | \"Fixed\" | \"Incomplete\" | \"Rejected\",\n  \"reason\": \"A short\
-            \ sentence explaining your decision\",\n  \"missing_fields\": [\"List\"\
-            , \"of\", \"issues\", \"if\", \"any\"],\n  \"original_data\": {\n      \"\
-            title\": \"The user's original title\",\n      \"description\": \"The\
-            \ user's original description\"\n  },\n  \"corrected_data\": {\n      \"\
-            title\": \"The fixed or original title\",\n      \"description\": \"The\
-            \ fixed or enriched description\"\n  }\n}"
+            ### Instructions:\n- **Language:** Maintain the Language as is when Auto\
+            \ corrected or Fixed.\n- **Correct Typos:** Example If \"Hyderabd\" is\
+            \ written, fix it to \"Hyderabad\". Ensure Continent, Country, National,\
+            \ States, District, City, Towns, Mandals, Villages and regional names\
+            \ are corrected. Correct the spelling mistakes.\n- **Enrich Description:**\
+            \ If the description is too short (e.g., \"Good photo\"), rewrite it to\
+            \ be descriptive based on the title/context.\n- **Detect Rubbish or garbage:**\
+            \ If the text makes no sense, mark status as  REJECTED.\n\n### Input Data:\n\
+            1. Title: {{#1767919010043.meta_title#}}\n2. Description: {{#1767919010043.meta_description#}}\n\
+            3. Location: {{#1767919010043.meta_location#}}\n4. Rights: {{#1767919010043.release_rights#}}\n\
+            5. Type: {{#1767919010043.submission_type#}}\n\n### Required Output Format\
+            \ (JSON ONLY):\n{\n  \"status\": \"Valid\" | \"Fixed\" | \"Incomplete\"\
+            \ | \"Rejected\",\n  \"reason\": \"A short sentence explaining your decision\"\
+            ,\n  \"missing_fields\": [\"List\", \"of\", \"issues\", \"if\", \"any\"\
+            ],\n  \"original_data\": {\n      \"title\": \"The user's original title\"\
+            ,\n      \"description\": \"The user's original description\"\n  },\n\
+              \"corrected_data\": {\n      \"title\": \"The fixed or original title\"\
+            ,\n      \"description\": \"The fixed or enriched description\"\n  }\n\
+            }"
         selected: false
         structured_output_enabled: false
         title: LLM 2
@@ -423,11 +477,11 @@ workflow:
       height: 129
       id: '1767925788633'
       position:
-        x: 415.3740090471524
-        y: -254.54375484771066
+        x: 684
+        y: 133
       positionAbsolute:
-        x: 415.3740090471524
-        y: -254.54375484771066
+        x: 684
+        y: 133
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -489,11 +543,11 @@ workflow:
       height: 75
       id: '1767925855404'
       position:
-        x: 700.4801435623558
-        y: -254.54375484771066
+        x: 1026
+        y: 160
       positionAbsolute:
-        x: 700.4801435623558
-        y: -254.54375484771066
+        x: 1026
+        y: 160
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -546,11 +600,11 @@ workflow:
       height: 339
       id: '1768031515081'
       position:
-        x: 141.10842739929598
-        y: -298.58245529094256
+        x: 342
+        y: 28
       positionAbsolute:
-        x: 141.10842739929598
-        y: -298.58245529094256
+        x: 342
+        y: 28
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -593,11 +647,11 @@ workflow:
       height: 294
       id: '1768031854194'
       position:
-        x: 1048.4075644276131
-        y: -254.54375484771066
+        x: 1368
+        y: 51
       positionAbsolute:
-        x: 1048.4075644276131
-        y: -254.54375484771066
+        x: 1368
+        y: 51
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -650,17 +704,37 @@ workflow:
           - ai_reason
           value_type: string
           variable: ai_reason
+        - value_selector:
+          - '1768831083363'
+          - result
+          value_type: string
+          variable: asr_json2txt
+        - value_selector:
+          - '1768638231072'
+          - text
+          value_type: string
+          variable: LLM_I2T_TAG_text
+        - value_selector:
+          - '1768638231072'
+          - reasoning_content
+          value_type: string
+          variable: LLM_I2T_TAG_reason
+        - value_selector:
+          - '1768638414838'
+          - text
+          value_type: string
+          variable: LLM_Text_Analysis
         selected: false
         title: Accepted Output
         type: end
-      height: 441
+      height: 597
       id: '1768034683400'
       position:
-        x: 1456.800920464702
-        y: -475.8571173719529
+        x: 2948.960296896196
+        y: 94.38807506619725
       positionAbsolute:
-        x: 1456.800920464702
-        y: -475.8571173719529
+        x: 2948.960296896196
+        y: 94.38807506619725
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -721,59 +795,11 @@ workflow:
       height: 75
       id: '1768296966642'
       position:
-        x: 1506.4860262534783
-        y: 476.65729100591665
+        x: 2096.156761421859
+        y: 1147.070315648991
       positionAbsolute:
-        x: 1506.4860262534783
-        y: 476.65729100591665
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 242
-    - data:
-        context:
-          enabled: false
-          variable_selector: []
-        desc: Extracted Text from the speech is tagged for analysis
-        model:
-          completion_params:
-            temperature: 0.7
-          mode: chat
-          name: gemini-2.5-flash-lite
-          provider: langgenius/gemini/google
-        prompt_template:
-        - edition_type: basic
-          id: c2bc5b07-ec56-45dd-96b4-7de31c337208
-          role: system
-          text: "You are ans ASR agent: Analyze the provided audio file and perform\
-            \ the following tasks:\n\nTASK 1 - TRANSCRIPTION:\nTranscribe all spoken\
-            \ content from the audio file.\n\nTASK 2 - LANGUAGE DETECTION:\nIdentify\
-            \ and list all languages spoken in the audio with confidence scores.\n\
-            \nTASK 3 - TRANSLATION TO TELUGU:\nTranslate the complete transcription\
-            \ into Telugu (తెలుగు script).\n\nOUTPUT FORMAT (JSON):\n{\n  \"transcription\"\
-            : {\n    \"text\": \"<original transcribed text>\",\n    \"language\"\
-            : \"<detected language>\",\n    \"confidence\": \"<detection confidence\
-            \ percentage>\"\n  },\n  \"telugu_translation\": {\n    \"text\": \"<Telugu\
-            \ translation in తెలుగు script>\",\n    \"transliteration\": \"<optional\
-            \ romanized version>\"\n  },\n  \"metadata\": {\n    \"audio_quality\"\
-            : \"<poor/fair/good/excellent>\",\n    \"speakers_detected\": <number>,\n\
-            \    \"duration\": \"<estimated duration>\",\n    \"dialect_notes\": \"\
-            <any dialect observations>\"\n  }\n}\n\nEnsure accuracy and cultural appropriateness\
-            \ in the Telugu translation."
-        selected: false
-        title: LLM STT tag
-        type: llm
-        vision:
-          enabled: false
-      height: 179
-      id: '1768632393432'
-      position:
-        x: 2147.971101440228
-        y: 344.9601761721078
-      positionAbsolute:
-        x: 2147.971101440228
-        y: 344.9601761721078
+        x: 2096.156761421859
+        y: 1147.070315648991
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -806,16 +832,15 @@ workflow:
             \ {{#1767919010043.meta_location#}}\n- **Rights**: {{#1767919010043.release_rights#}}\n\
             \n\n### AI-Corrected Metadata\n- **Corrected Title**: {{#1767925855404.ai_corrected_title#}}\n\
             - **Corrected Description**: {{#1767925855404.ai_corrected_description#}}\n\
-            \n\n### Image\n[Image will be automatically passed by Dify vision model]\n\
-            \n\n---\n\n\n## Your Analysis Tasks\n\n\n### 1. Text Extraction (OCR)\n\
-            Extract ALL visible text from the image:\n- Read text in ALL scripts (Telugu,\
-            \ Hindi, Tamil, Kannada, Malayalam, Bengali, etc.)\n- Identify language(s)\
-            \ of extracted text\n- Note text layout and formatting\n- Extract even\
-            \ partial or stylized text\n- Include signboards, labels, captions, watermarks,\
-            \ inscriptions\n\n\nFormat:\n```\nExtracted Text:\n[Full text content\
-            \ with language annotations]\n\n\nText Languages Detected: [List all]\n\
-            Text Type: [Sign/Label/Document/Handwritten/Printed/Digital]\n```\n\n\n\
-            ### 2. Visual Content Description\nDescribe what you see in detail:\n\
+            \nThis is the image path: {{#1767919010043.file_upload#}}\n---\n\n## Your\
+            \ Analysis Tasks\n### 1. Text Extraction (OCR)\nExtract ALL visible text\
+            \ from the image:\n- Read text in ALL scripts (Telugu, Hindi, Tamil, Kannada,\
+            \ Malayalam, Bengali, etc.)\n- Identify language(s) of extracted text\n\
+            - Note text layout and formatting\n- Extract even partial or stylized\
+            \ text\n- Include signboards, labels, captions, watermarks, inscriptions\n\
+            \n\nFormat:\n```\nExtracted Text:\n[Full text content with language annotations]\n\
+            \n\nText Languages Detected: [List all]\nText Type: [Sign/Label/Document/Handwritten/Printed/Digital]\n\
+            ```\n\n\n### 2. Visual Content Description\nDescribe what you see in detail:\n\
             - **Main Subject**: Primary focus of the image\n- **Setting**: Location\
             \ type (indoor/outdoor, urban/rural, specific venue)\n- **People**: Number,\
             \ age groups, gender, activities, clothing style\n- **Objects**: Key items\
@@ -844,7 +869,7 @@ workflow:
             - **Visual Quality**: Technical quality for corpus\n- **Uniqueness**:\
             \ Original vs. common/stock image indicators\n- **Recommended Tags**:\
             \ Comprehensive tagging\n- **Decision**: APPROVED / NEEDS REVIEW / REJECTED\n\
-            \n\n---\n\n\n## Required Output Format (JSON ONLY)\n\n\n{\n  \"text_extraction\"\
+            \n\n---\n## Required Output Format (JSON ONLY)\n\n\n{\n  \"text_extraction\"\
             : {\n    \"extracted_text\": \"Full text content from image\",\n    \"\
             languages_detected\": [\"array of languages\"],\n    \"text_type\": \"\
             Sign/Label/Document/Handwritten/etc\",\n    \"text_clarity\": \"Clear/Partial/Unclear\"\
@@ -876,19 +901,25 @@ workflow:
             APPROVED/NEEDS REVIEW/REJECTED\",\n      \"reason\": \"string\"\n    }\n\
             \  },\n  \"summary\": \"2-3 sentence comprehensive summary of image content\
             \ and analysis\"\n}\n```\n\n\n---"
+        reasoning_format: separated
         selected: false
         title: LLM I2T Tag
         type: llm
         vision:
-          enabled: false
+          configs:
+            detail: high
+            variable_selector:
+            - '1767919010043'
+            - file_upload
+          enabled: true
       height: 179
       id: '1768638231072'
       position:
-        x: 2147.971101440228
-        y: 121.30275905802176
+        x: 2106.244795702691
+        y: 496.9874199905447
       positionAbsolute:
-        x: 2147.971101440228
-        y: 121.30275905802176
+        x: 2106.244795702691
+        y: 496.9874199905447
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -905,24 +936,91 @@ workflow:
           mode: completion
           name: gemma3:4b
           provider: langgenius/ollama/ollama
+        prompt_config:
+          jinja2_variables: []
         prompt_template:
           edition_type: basic
-          text: 'Here are the chat histories between human and assistant, inside <histories></histories>
-            XML tags.
-
-
-            <histories>
-
-            {{#histories#}}
-
-            </histories>
-
-
-
-            Human: {{#sys.query#}}
-
-
-            Assistant:'
+          text: "\n\n### System Prompt\n\n\n```\nYou are a Text Content Analyst specializing\
+            \ in Indian languages and cultural contexts. Your role is to analyze text\
+            \ submissions for a linguistic corpus, providing comprehensive tagging\
+            \ and quality assessment.\n\n\nYou are expert in all 22 scheduled Indian\
+            \ languages plus English, and understand regional variations, cultural\
+            \ contexts, and linguistic nuances.\n```\n\n\n### User Prompt\n\n\n```\n\
+            Analyze the following text submission for corpus inclusion:\n\n\n### User-Provided\
+            \ Metadata\n- **Title**: {{#1767919010043.meta_title#}}\n- **Description**:\
+            \ {{#1767919010043.meta_description#}}\n- **Location**: {{#1767919010043.meta_location#}}\n\
+            - **Rights**: {{#1767919010043.release_rights#}}\n\n\n### AI-Corrected\
+            \ Metadata\n- **Corrected Title**: {{#1767925855404.ai_corrected_title#}}\n\
+            - **Corrected Description**: {{#1767925855404.ai_corrected_description#}}\n\
+            - **Validation Status**: {{#1767925855404.ai_status#}}\n\n\n### Text Content\n\
+            {{#1767919010043.context_text#}}\n\n\n---\n\n\n## Your Analysis Tasks\n\
+            \n\n### 1. Language Detection\nIdentify all languages present in the text:\n\
+            - Primary language (>50% of content)\n- Secondary languages (code-mixing)\n\
+            - Percentage breakdown\n- Script identification\n\n\n**Supported Languages**:\
+            \ Telugu, Hindi, Tamil, Kannada, Malayalam, Bengali, Gujarati, Marathi,\
+            \ Punjabi, Odia, Assamese, Urdu, Sanskrit, English and Other indic languages.\n\
+            \n\n### 2. Dialect & Regional Variation\nDetect regional dialects and\
+            \ variations:\n- **Telugu**: Telangana, Coastal Andhra, Rayalaseema and\
+            \ Other dialects of Telugu\n- **Hindi**: Standard, Bhojpuri, Haryanvi\
+            \ and Other dialects of Hindi\n- **Tamil**: Chennai, Madurai, Kongu and\
+            \ Other dialects of Tamil\n- **Kannada**: Standard, Kodagu, Tulu and Other\
+            \ dialects of Kannada\n- **Malayalam**: Standard, Kerala and Other dialects\
+            \ of Malayalam\n- **Bengali**: Standard, Chittagong and Other dialects\
+            \ of Bengali\n- **Gujarati**: Standard, Kutchi and Other dialects of Gujarati\n\
+            - **Marathi**: Standard, Konkan and Other dialects of Marathi\n- **Punjabi**:\
+            \ Standard, Multani and Other dialects of Punjabi\n- **Odia**: Standard,\
+            \ Odia and Other dialects of Odia\n- **Assamese**: Standard, Assamese\
+            \ and Other dialects of Assamese\n- **Urdu**: Standard, Kashmiri and Other\
+            \ dialects of Urdu\n- **Sanskrit**: Standard, Sanskrit and Other dialects\
+            \ of Sanskrit\n- **English**: Standard, British and Other dialects of\
+            \ English\n- **Other Indic Languages**: Standard, Other Indic Languages\
+            \ and Other dialects of Other Indic Languages\n- Formality level (Formal/Casual)\n\
+            \n\n### 3. Content Analysis\nAnalyze the text content:\n- **Topic/Theme**:\
+            \ Main subject matter\n- **Genre**: Story, poem, essay, dialogue, news,\
+            \ recipe, instruction, etc.\n- **Writing Style**: Descriptive, narrative,\
+            \ expository, persuasive\n- **Tone**: Formal, informal, academic, conversational\n\
+            - **Complexity**: Simple, moderate, complex (vocabulary & sentence structure)\n\
+            \n\n### 4. Places & Named Entities\nExtract:\n- Geographic locations (cities,\
+            \ states, countries)\n- Person names\n- Organization names\n- Historical/cultural\
+            \ references\n- Landmarks\n\n\n### 5. Cultural & Thematic Elements\nIdentify:\n\
+            - Cultural references (festivals, traditions, customs)\n- Historical context\n\
+            - Social themes\n- Regional flavors\n- Idioms and proverbs\n\n\n### 6.\
+            \ Content Quality\nAssess:\n- **Grammar**: Correct, minor errors, major\
+            \ errors\n- **Coherence**: Well-structured, somewhat coherent, fragmented\n\
+            - **Completeness**: Complete thought, partial, truncated\n- **Originality**:\
+            \ Original content vs. copied/plagiarized indicators\n- **Length**: Word\
+            \ count and character count\n\n\n### 7. Sentiment Analysis\nDetermine:\n\
+            - Overall sentiment (Positive/Negative/Neutral/Mixed)\n- Emotional tone\n\
+            - Sentiment intensity\n- Cultural appropriateness\n\n\n### 8. Corpus Value\
+            \ & Compliance\nEvaluate:\n- Linguistic value for corpus\n- Cultural significance\n\
+            - Uniqueness\n- Appropriateness (no offensive/sensitive content)\n- Recommended\
+            \ tags\n- Final decision: APPROVED / NEEDS REVIEW / REJECTED\n\n\n---\n\
+            \n\n## Required Output Format (JSON ONLY)\n\n\n{\n  \"language_analysis\"\
+            : {\n    \"primary_language\": \"string\",\n    \"primary_code\": \"string\"\
+            ,\n    \"all_detected\": [{\"language\": \"string\", \"code\": \"string\"\
+            , \"percentage\": number}],\n    \"multilingual\": boolean,\n    \"script\"\
+            : \"string\"\n  },\n  \"dialect_analysis\": {\n    \"detected_dialect\"\
+            : \"string\",\n    \"region\": \"string\",\n    \"formality\": \"Formal/Casual/Mixed\"\
+            \n  },\n  \"content_analysis\": {\n    \"topic\": \"string\",\n    \"\
+            genre\": \"string\",\n    \"writing_style\": \"string\",\n    \"tone\"\
+            : \"string\",\n    \"complexity\": \"Simple/Moderate/Complex\"\n  },\n\
+            \  \"named_entities\": {\n    \"places\": [\"array\"],\n    \"persons\"\
+            : [\"array\"],\n    \"organizations\": [\"array\"],\n    \"cultural_references\"\
+            : [\"array\"]\n  },\n  \"quality_assessment\": {\n    \"grammar\": \"\
+            Correct/Minor Errors/Major Errors\",\n    \"coherence\": \"Well-structured/Somewhat\
+            \ Coherent/Fragmented\",\n    \"completeness\": \"Complete/Partial/Truncated\"\
+            ,\n    \"word_count\": number,\n    \"character_count\": number,\n   \
+            \ \"originality\": \"Original/Suspected Copy\"\n  },\n  \"sentiment_analysis\"\
+            : {\n    \"primary_sentiment\": \"Positive/Negative/Neutral/Mixed\",\n\
+            \    \"emotional_tone\": [\"array\"],\n    \"intensity\": \"Low/Moderate/High\"\
+            ,\n    \"culturally_appropriate\": boolean\n  },\n  \"compliance_assessment\"\
+            : {\n    \"corpus_value\": \"High/Medium/Low\",\n    \"cultural_significance\"\
+            : \"High/Medium/Low\",\n    \"uniqueness\": \"Unique/Common\",\n    \"\
+            appropriateness\": boolean,\n    \"concerns\": [\"array or empty\"],\n\
+            \    \"recommended_tags\": [\"array\"],\n    \"decision\": {\n      \"\
+            status\": \"APPROVED/NEEDS REVIEW/REJECTED\",\n      \"reason\": \"string\"\
+            \n    }\n  },\n  \"summary\": \"2-3 sentence summary of the text and analysis\"\
+            \n}\n```"
         selected: false
         title: LLM Text Analysis
         type: llm
@@ -931,23 +1029,21 @@ workflow:
       height: 179
       id: '1768638414838'
       position:
-        x: 2147.971101440228
-        y: -82.04246497669894
+        x: 2106.244795702691
+        y: 291.4424757075732
       positionAbsolute:
-        x: 2147.971101440228
-        y: -82.04246497669894
-      selected: false
+        x: 2106.244795702691
+        y: 291.4424757075732
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
     - data:
         context:
-          enabled: true
-          variable_selector:
-          - '1767919010043'
-          - file_upload
-        desc: For ASR
+          enabled: false
+          variable_selector: []
+        desc: For ASR and Tagging
         model:
           completion_params:
             temperature: 0.7
@@ -959,22 +1055,110 @@ workflow:
         prompt_template:
         - edition_type: basic
           id: 1be7c585-e2ea-4359-a099-5aa00f17aba9
+          jinja2_text: "```text\nAnalyze the provided audio file and perform the following\
+            \ tasks. \n\n**Context:** The audio primarily consists of **Indic languages**\
+            \ (Telugu, Tamil, Malayalam, Kannada, Hindi, etc.) and their various regional\
+            \ dialects. You must accurately handle code-switching between these languages\
+            \ and English.\n\n**Task 1: Transcription (Original Script)**\nTranscribe\
+            \ exactly what is spoken in the native script of the language used.\n\
+            - If Telugu, Tamil, Malayalam, Kannada, or Hindi is spoken, write in their\
+            \ respective scripts.\n- If English is spoken, write in English script.\n\
+            - Preserve mixed-language phrasing (code-switching) exactly as spoken.\n\
+            \n**Task 2: Dialect & Language Detection**\nIdentify the languages and\
+            \ specific dialects spoken. \n- Example: \"Telugu (Telangana dialect)\"\
+            , \"Tamil (Chennai dialect)\", \"Kannada (Bangalore dialect)\".\n- Note\
+            \ any dialect-specific vocabulary, accents, or pronunciation nuances.\n\
+            \n**Task 3: Translation (Target: Telugu)**\nTranslate the **entire** content\
+            \ into standard Telugu script (తెలుగు).\n- All non-Telugu content (Tamil,\
+            \ Hindi, English, etc.) must be in the language it is spoken.\n- Ensure\
+            \ the translation preserves the original meaning and cultural context.\n\
+            \n**Task 4: Segmentation & Diarization**\nBreak the audio into natural\
+            \ segments (sentences or phrases) with precise start and end timestamps.\n\
+            - **Identify Speakers:** Assign a unique ID (Speaker 1, Speaker 2, etc.)\
+            \ to each segment based on the voice.\n- Ensure transitions between speakers\
+            \ are clearly marked.\n\n**Task 5: Emotion Detection**\nAnalyze the tone,\
+            \ pitch, and context to detect the emotion of each speaker in each segment.\n\
+            - Examples: \"Neutral\", \"Happy\", \"Angry\", \"Sad\", \"Excited\", \"\
+            Frustrated\".\n\n**Task 6: Output Generation**\nProvide the result in\
+            \ the following **RAW JSON** format.\n**IMPORTANT:** Do NOT wrap the output\
+            \ in markdown code blocks (like ```json ... ```). Output ONLY the valid\
+            \ JSON string.\n\n```json\n{\n  \"metadata\": {\n    \"model_used\": \"\
+            Gemini 2.5 Flash Lite\",\n    \"detected_languages\": [\"Telugu\", \"\
+            Tamil\", \"English\"],\n    \"primary_language\": \"Telugu\",\n    \"\
+            primary_dialect\": \"Telangana Telugu\",\n    \"speakers_count\": 2,\n\
+            \    \"primary_emotion\": \"Neutral\",\n    \"dialect_notes\": \"Usage\
+            \ of specific Telangana vocabulary observed.\",\n    \"audio_quality\"\
+            : \"good\"\n  },\n  \"transcription\": {\n    \"full_original_text\":\
+            \ \"<The complete transcribed text as one continuous paragraph without\
+            \ time stamps>\",\n    \"full_telugu_translation\": \"<The complete translation\
+            \ in Telugu script as one continuous paragraph without time stamps>\"\n\
+            \  },\n  \"segments\": [\n    {\n      \"id\": 1,\n      \"start\": \"\
+            HH:MM:SS\",\n      \"end\": \"HH:MM:SS\",\n      \"original_text\": \"\
+            <Transcription of this segment>\",\n      \"telugu_translation\": \"<Telugu\
+            \ translation of this segment>\",\n      \"language\": \"<Language e.g.,\
+            \ 'Tamil'>\",\n      \"dialect\": \"<Dialect e.g., 'Madurai Tamil'>\"\
+            ,\n      \"emotion\": \"<Emotion e.g., 'Neutral', 'Excited'>\",\n    \
+            \  \"speaker_id\": \"Speaker 1\"\n    }\n  ],\n  \"speaker_segments\"\
+            : {\n    \"Speaker 1\": [\n      {\n        \"start\": \"HH:MM:SS\",\n\
+            \        \"end\": \"HH:MM:SS\",\n        \"text\": \"<Original text of\
+            \ segment>\",\n        \"translation\": \"<Telugu translation>\",\n  \
+            \      \"emotion\": \"<Emotion e.g., 'Neutral'>\"\n      }\n    ],\n \
+            \   \"Speaker 2\": [\n      {\n        \"start\": \"HH:MM:SS\",\n    \
+            \    \"end\": \"HH:MM:SS\",\n        \"text\": \"...\",\n        \"translation\"\
+            : \"...\",\n        \"emotion\": \"...\"\n      }\n    ]\n  }\n}\n```\n"
           role: system
-          text: "Analyze the provided audio file and perform the following tasks:\n\
-            \nTASK 1 - TRANSCRIPTION:\nTranscribe all spoken content from the audio\
-            \ file {{#1767919010043.file_upload#}}\n\nTASK 2 - LANGUAGE DETECTION:\n\
-            Identify and list all languages spoken in the audio with confidence scores.\n\
-            \nTASK 3 - TRANSLATION TO TELUGU:\nTranslate the complete transcription\
-            \ into Telugu (తెలుగు script) with timestamp.\n\nOUTPUT FORMAT (JSON):\n\
-            {\n  \"transcription\": {\n    \"text\": \"<original transcribed text>\"\
-            ,\n    \"language\": \"<detected language>\",\n    \"confidence\": \"\
-            <detection confidence percentage>\"\n  },\n  \"telugu_translation\": {\n\
-            \    \"text\": \"<Telugu translation in తెలుగు script>\",\n    \"transliteration\"\
-            : \"<optional romanized version>\"\n  },\n  \"metadata\": {\n    \"audio_quality\"\
-            : \"<poor/fair/good/excellent>\",\n    \"speakers_detected\": <number>,\n\
-            \    \"duration\": \"<estimated duration>\",\n    \"dialect_notes\": \"\
-            <any dialect observations>\"\n  }\n}\n\nEnsure accuracy and cultural appropriateness\
-            \ in the Telugu translation."
+          text: "```text\nAnalyze the provided audio file and perform the following\
+            \ tasks. \n\n\n**Context:** The audio primarily consists of **Indic languages**\
+            \ (Telugu, Tamil, Malayalam, Kannada, Hindi, etc.) and their various regional\
+            \ dialects. You must accurately handle code-switching between these languages\
+            \ and English.\n\n\n**Task 1: Transcription (Original Script)**\nTranscribe\
+            \ exactly what is spoken in the native script of the language used, with\
+            \ punctuation.\n- If Telugu, Tamil, Malayalam, Kannada, or Hindi is spoken,\
+            \ write in their respective scripts.\n- If English is spoken, write in\
+            \ English script.\n- Preserve mixed-language phrasing (code-switching)\
+            \ exactly as spoken.\n\n\n**Task 2: Dialect & Language Detection**\nIdentify\
+            \ the languages and specific dialects spoken. \n- Example: \"Telugu (Telangana\
+            \ dialect)\", \"Tamil (Chennai dialect)\", \"Kannada (Bangalore dialect)\"\
+            .\n- Note any dialect-specific vocabulary, accents, or pronunciation nuances.\n\
+            \n\n**Task 3: Translation (Target: Telugu)**\nTranslate the **entire**\
+            \ content into standard Telugu script (తెలుగు).\n- All non-Telugu content\
+            \ (Tamil, Hindi, English, etc.) must be in the language it is spoken.\n\
+            - Ensure the translation preserves the original meaning and cultural context.\n\
+            \n\n**Task 4: Segmentation & Diarization**\nBreak the audio into natural\
+            \ segments (sentences or phrases) with precise start and end timestamps.\n\
+            - **Identify Speakers:** Assign a unique ID (Speaker 1, Speaker 2, etc.)\
+            \ to each segment based on the voice.\n- Ensure transitions between speakers\
+            \ are clearly marked.\n\n\n**Task 5: Emotion Detection**\nAnalyze the\
+            \ tone, pitch, and context to detect the emotion of each speaker in each\
+            \ segment.\n- Examples: \"Neutral\", \"Happy\", \"Angry\", \"Sad\", \"\
+            Excited\", \"Frustrated\".\n\n\n**Task 6: Output Generation**\nProvide\
+            \ the result in the following **RAW JSON** format.\n**IMPORTANT:** Do\
+            \ NOT wrap the output in markdown code blocks (like ```json ... ```).\
+            \ Output ONLY the valid JSON string.\n\n\n```json\n{\n  \"metadata\":\
+            \ {\n    \"model_used\": \"Gemini 2.5 Flash Lite\",\n    \"detected_languages\"\
+            : [\"Telugu\", \"Tamil\", \"English\"],\n    \"primary_language\": \"\
+            Telugu\",\n    \"primary_dialect\": \"Telangana Telugu\",\n    \"speakers_count\"\
+            : 2,\n    \"primary_emotion\": \"Neutral\",\n    \"dialect_notes\": \"\
+            Usage of specific Telangana vocabulary observed.\",\n    \"audio_quality\"\
+            : \"good\"\n  },\n  \"transcription\": {\n    \"full_original_text\":\
+            \ \"<The complete transcribed text in the original language as one continuous\
+            \ paragraph without time stamps>\",\n    \"full_telugu_translation\":\
+            \ \"<The complete translation in Telugu script as one continuous paragraph\
+            \ without time stamps>\"\n  },\n  \"segments\": [\n    {\n      \"id\"\
+            : 1,\n      \"start\": \"HH:MM:SS\",\n      \"end\": \"HH:MM:SS\",\n \
+            \     \"original_text\": \"<Transcription of this segment>\",\n      \"\
+            telugu_translation\": \"<Telugu translation of this segment>\",\n    \
+            \  \"language\": \"<Language e.g., 'Tamil'>\",\n      \"dialect\": \"\
+            <Dialect e.g., 'Madurai Tamil'>\",\n      \"emotion\": \"<Emotion e.g.,\
+            \ 'Neutral', 'Excited'>\",\n      \"speaker_id\": \"Speaker 1\"\n    }\n\
+            \  ],\n  \"speaker_segments\": {\n    \"Speaker 1\": [\n      {\n    \
+            \    \"start\": \"HH:MM:SS\",\n        \"end\": \"HH:MM:SS\",\n      \
+            \  \"text\": \"<Original text of segment>\",\n        \"translation\"\
+            : \"<Telugu translation>\",\n        \"emotion\": \"<Emotion e.g., 'Neutral'>\"\
+            \n      }\n    ],\n    \"Speaker 2\": [\n      {\n        \"start\": \"\
+            HH:MM:SS\",\n        \"end\": \"HH:MM:SS\",\n        \"text\": \"...\"\
+            ,\n        \"translation\": \"...\",\n        \"emotion\": \"...\"\n \
+            \     }\n    ]\n  }\n}\n```"
         selected: false
         structured_output:
           schema:
@@ -982,141 +1166,156 @@ workflow:
             properties: {}
             required: []
             type: object
-        structured_output_enabled: true
+        structured_output_enabled: false
         title: LLM Gemini ASR
         type: llm
         vision:
-          enabled: false
+          configs:
+            detail: high
+            variable_selector:
+            - '1767919010043'
+            - file_upload
+          enabled: true
       height: 163
       id: '1768803792650'
       position:
-        x: 2147.971101440228
-        y: 339.30275905802176
+        x: 2106.244795702691
+        y: 718.5876371538416
       positionAbsolute:
-        x: 2147.971101440228
-        y: 339.30275905802176
-      selected: true
+        x: 2106.244795702691
+        y: 718.5876371538416
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
     - data:
-        is_team_authorization: true
-        paramSchemas:
-        - auto_generate: null
-          default: null
-          form: llm
-          human_description:
-            en_US: JSON data
-            ja_JP: JSON data
-            pt_BR: JSON数据
-            zh_Hans: JSON数据
-          label:
-            en_US: JSON data
-            ja_JP: JSON data
-            pt_BR: JSON data
-            zh_Hans: JSON数据
-          llm_description: JSON data to be processed
-          max: null
-          min: null
-          name: content
-          options: []
-          placeholder: null
-          precision: null
-          required: true
-          scope: null
-          template: null
-          type: string
-        - auto_generate: null
-          default: null
-          form: llm
-          human_description:
-            en_US: JSON fields to be parsed
-            ja_JP: JSON fields to be parsed
-            pt_BR: JSON fields to be parsed
-            zh_Hans: 需要解析的 JSON 字段
-          label:
-            en_US: JSON filter
-            ja_JP: JSON filter
-            pt_BR: JSON filter
-            zh_Hans: JSON解析对象
-          llm_description: JSON fields to be parsed
-          max: null
-          min: null
-          name: json_filter
-          options: []
-          placeholder: null
-          precision: null
-          required: true
-          scope: null
-          template: null
-          type: string
-        - auto_generate: null
-          default: true
-          form: form
-          human_description:
-            en_US: Ensure the JSON output is ASCII encoded
-            ja_JP: Ensure the JSON output is ASCII encoded
-            pt_BR: Ensure the JSON output is ASCII encoded
-            zh_Hans: 确保输出的 JSON 是 ASCII 编码
-          label:
-            en_US: Ensure ASCII
-            ja_JP: Ensure ASCII
-            pt_BR: Ensure ASCII
-            zh_Hans: 确保 ASCII
-          llm_description: ''
-          max: null
-          min: null
-          name: ensure_ascii
-          options: []
-          placeholder: null
-          precision: null
-          required: false
-          scope: null
-          template: null
-          type: boolean
-        params:
-          content: ''
-          ensure_ascii: ''
-          json_filter: ''
-        plugin_id: langgenius/json_process
-        plugin_unique_identifier: langgenius/json_process:0.0.2@dde6d7b676ccdcea89206d29232181a840170c19277d3d978e27cd1e3c92c707
-        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=dbbe5a70-dfd8-44d0-af21-75eca0baf55b&filename=2e9f75c0e5502c96a2dfdd557f425271f6b97a4b4ba5c6a5f017e0f933567d11.svg
-        provider_id: langgenius/json_process/json_process
-        provider_name: langgenius/json_process/json_process
-        provider_type: builtin
+        code: "import json\nimport re\n\ndef main(llm_asr_output: str) -> dict:\n\
+          \    try:\n        # 1. Remove markdown code blocks (```json ... ```)\n\
+          \        clean_text = re.sub(r'```json\\s*', '', llm_asr_output)\n     \
+          \   clean_text = re.sub(r'\\s*```', '', clean_text)\n        \n        #\
+          \ 2. Strip whitespace\n        clean_text = clean_text.strip()\n       \
+          \ \n        # Optional: Validate it parses, but still return the STRING\n\
+          \        json.loads(clean_text) \n        \n        # 3. Return the cleaned\
+          \ STRING\n        return {\n            \"result\": clean_text\n       \
+          \ }\n    except Exception as e:\n        return {\n            \"result\"\
+          : json.dumps({\"error\": str(e)})\n        }"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
         selected: false
-        title: JSON Parse
-        tool_configurations:
-          ensure_ascii:
-            type: constant
-            value: true
-        tool_description: A tool for extracting JSON objects
-        tool_label: JSON Parse
-        tool_name: parse
-        tool_node_version: '2'
-        tool_parameters:
-          content:
-            type: mixed
-            value: null
-          json_filter:
-            type: mixed
-            value: null
-        type: tool
-      height: 129
-      id: '1768804661410'
+        title: JSON2TXT
+        type: code
+        variables:
+        - value_selector:
+          - '1768803792650'
+          - text
+          value_type: string
+          variable: llm_asr_output
+      height: 75
+      id: '1768831083363'
       position:
-        x: 2449.971101440228
-        y: 339.30275905802176
+        x: 2457.2803114249105
+        y: 718.5876371538416
       positionAbsolute:
-        x: 2449.971101440228
-        y: 339.30275905802176
+        x: 2457.2803114249105
+        y: 718.5876371538416
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: completion
+          name: gemma3:4b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+          edition_type: basic
+          text: "```text\nAnalyze the provided audio file and perform the following\
+            \ tasks. \n\n\n**Context:** The audio primarily consists of **Indic languages**\
+            \ (Telugu, Tamil, Malayalam, Kannada, Hindi, etc.) and their various regional\
+            \ dialects. You must accurately handle code-switching between these languages\
+            \ and English.\n\n\n**Task 1: Transcription (Original Script)**\nTranscribe\
+            \ exactly what is spoken in the native script of the language used, with\
+            \ punctuation.\n- If Telugu, Tamil, Malayalam, Kannada, or Hindi is spoken,\
+            \ write in their respective scripts.\n- If English is spoken, write in\
+            \ English script.\n- Preserve mixed-language phrasing (code-switching)\
+            \ exactly as spoken.\n\n\n**Task 2: Dialect & Language Detection**\nIdentify\
+            \ the languages and specific dialects spoken. \n- Example: \"Telugu (Telangana\
+            \ dialect)\", \"Tamil (Chennai dialect)\", \"Kannada (Bangalore dialect)\"\
+            .\n- Note any dialect-specific vocabulary, accents, or pronunciation nuances.\n\
+            \n\n**Task 3: Translation (Target: Telugu)**\nTranslate the **entire**\
+            \ content into standard Telugu script (తెలుగు).\n- All non-Telugu content\
+            \ (Tamil, Hindi, English, etc.) must be in the language it is spoken.\n\
+            - Ensure the translation preserves the original meaning and cultural context.\n\
+            \n\n**Task 4: Segmentation & Diarization**\nBreak the audio into natural\
+            \ segments (sentences or phrases) with precise start and end timestamps.\n\
+            - **Identify Speakers:** Assign a unique ID (Speaker 1, Speaker 2, etc.)\
+            \ to each segment based on the voice.\n- Ensure transitions between speakers\
+            \ are clearly marked.\n\n\n**Task 5: Emotion Detection**\nAnalyze the\
+            \ tone, pitch, and context to detect the emotion of each speaker in each\
+            \ segment.\n- Examples: \"Neutral\", \"Happy\", \"Angry\", \"Sad\", \"\
+            Excited\", \"Frustrated\".\n\n\n**Task 6: Output Generation**\nProvide\
+            \ the result in the following **RAW JSON** format.\n**IMPORTANT:** Do\
+            \ NOT wrap the output in markdown code blocks (like ```json ... ```).\
+            \ Output ONLY the valid JSON string.\n\n\n```json\n{\n  \"metadata\":\
+            \ {\n    \"model_used\": \"Gemini 2.5 Flash Lite\",\n    \"detected_languages\"\
+            : [\"Telugu\", \"Tamil\", \"English\"],\n    \"primary_language\": \"\
+            Telugu\",\n    \"primary_dialect\": \"Telangana Telugu\",\n    \"speakers_count\"\
+            : 2,\n    \"primary_emotion\": \"Neutral\",\n    \"dialect_notes\": \"\
+            Usage of specific Telangana vocabulary observed.\",\n    \"audio_quality\"\
+            : \"good\"\n  },\n  \"transcription\": {\n    \"full_original_text\":\
+            \ \"<The complete transcribed text in the original language as one continuous\
+            \ paragraph without time stamps>\",\n    \"full_telugu_translation\":\
+            \ \"<The complete translation in Telugu script as one continuous paragraph\
+            \ without time stamps>\"\n  },\n  \"segments\": [\n    {\n      \"id\"\
+            : 1,\n      \"start\": \"HH:MM:SS\",\n      \"end\": \"HH:MM:SS\",\n \
+            \     \"original_text\": \"<Transcription of this segment>\",\n      \"\
+            telugu_translation\": \"<Telugu translation of this segment>\",\n    \
+            \  \"language\": \"<Language e.g., 'Tamil'>\",\n      \"dialect\": \"\
+            <Dialect e.g., 'Madurai Tamil'>\",\n      \"emotion\": \"<Emotion e.g.,\
+            \ 'Neutral', 'Excited'>\",\n      \"speaker_id\": \"Speaker 1\"\n    }\n\
+            \  ],\n  \"speaker_segments\": {\n    \"Speaker 1\": [\n      {\n    \
+            \    \"start\": \"HH:MM:SS\",\n        \"end\": \"HH:MM:SS\",\n      \
+            \  \"text\": \"<Original text of segment>\",\n        \"translation\"\
+            : \"<Telugu translation>\",\n        \"emotion\": \"<Emotion e.g., 'Neutral'>\"\
+            \n      }\n    ],\n    \"Speaker 2\": [\n      {\n        \"start\": \"\
+            HH:MM:SS\",\n        \"end\": \"HH:MM:SS\",\n        \"text\": \"...\"\
+            ,\n        \"translation\": \"...\",\n        \"emotion\": \"...\"\n \
+            \     }\n    ]\n  }\n}\n```"
+        selected: false
+        title: LLM ASR Gemma3
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1767919010043'
+            - file_upload
+          enabled: true
+      height: 129
+      id: '1769164655496'
+      position:
+        x: 2096.156761421859
+        y: 926.9041800964169
+      positionAbsolute:
+        x: 2096.156761421859
+        y: 926.9041800964169
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
     viewport:
-      x: -612.1806673577503
-      y: 520.3020296934574
-      zoom: 0.7013274772247167
+      x: -1407.5464958118127
+      y: -71.37392000980117
+      zoom: 1.0177807507708827
   rag_pipeline_variables: []
