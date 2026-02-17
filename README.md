@@ -1,20 +1,25 @@
 # 📘 Corpus Compliance & Sentiment Agent
 
-This document outlines the complete setup, configuration, and workflow architecture for a AI Agent that validates metadata, processes media (Audio/Image), and analyzes sentiment using **Dify**, **Ollama**, and **Whisper**.
+This document outlines the setup, configuration, and workflow architecture for the **Corpus Compliance Agent**. This agent validates metadata, processes media (Audio/Image), and analyzes sentiment using **Dify** (Logic & Orchestration) and **LLMs** (Local & Cloud).
 
 ---
 
 ## **Part 1: System Prerequisites (Linux)**
 
-Since Dify runs inside Docker, it cannot access your local AI tools by default. We must expose them to the Docker network.
+Since Dify runs inside Docker, it cannot access your local AI tools (like Ollama) by default on `localhost`. You must expose them to the Docker network.
 
 ### **1. Unlock Ollama (Allow External Access)**
-By default, Ollama is locked to `localhost`. We need it to listen on all interfaces so Dify can see it.
+By default, Ollama is locked to `127.0.0.1`. We need it to listen on all interfaces (`0.0.0.0`) so the Dify container can communicate with it.
 
 1.  **Edit the Systemd Service:**
 
 ```sh
     sudo systemctl edit ollama.service
+```
+
+```text
+sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+sudo: a password is required
 ```
 
 2.  **Add the Environment Variable:**
@@ -32,16 +37,12 @@ By default, Ollama is locked to `localhost`. We need it to listen on all interfa
     sudo systemctl restart ollama
 ```
 
-### **2. Start the Whisper Server (Audio-to-Text)**
-We use `faster-whisper-server` because it is lightweight and provides an OpenAI-compatible API.
-
-* **Run this Docker command:**
-
-```sh
-    docker run -d --name whisper-api -p 9000:8000 fedirz/faster-whisper-server:latest-cpu
+```text
+sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+sudo: a password is required
+sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+sudo: a password is required
 ```
-
-*(Note: On the first run, this will take a few minutes to download the models).*
 
 ---
 
@@ -49,71 +50,57 @@ We use `faster-whisper-server` because it is lightweight and provides an OpenAI-
 
 Go to **Dify > Settings > Model Providers**.
 
-### **1. Configure Ollama (LLM & Vision)**
-* **Provider:** `Ollama`
-* **Model Name:** `gemma2:4b` (or `llava` for vision)
-* **Base URL:** `http://172.17.0.1:11434`
-* **Model Type:** `LLM`
-* **Completion Mode:** `Chat`
-* **Vision Enabled:** Yes (Only for `llava` model)
+### **1. Configuring Local Models (Ollama)**
+To use local models (like `gemma2`, `llama3`, `llava`) within Dify:
 
-### **2. Configure Whisper (OpenAI-Compatible)**
-* **Provider:** `OpenAI-API-Compatible`
-* **Model Type:** `Speech2Text`
-* **Model Name:** `whisper-1`
-* **API Endpoint URL:** `http://172.17.0.1:9000`
-    * *⚠️ **CRITICAL:** Do NOT add `/v1` at the end. Dify appends this automatically.*
-* **API Key:** `dummy` (Any text works)
+*   **Provider:** `Ollama`
+*   **Model Name:** Enter the exact model tag you pulled (e.g., `gemma2:4b`).
+*   **Base URL:**
+    *   **Do NOT use** `localhost` or `127.0.0.1` (this refers to the container itself).
+    *   **Use the Docker Bridge IP:** `http://172.17.0.1:11434`
+    *   *Alternatively, on valid setups:* `http://host.docker.internal:11434`
+*   **Model Type:** Select `LLM` (for text) or ensure `Vision` is enabled for image models.
+
+### **2. Configuring Audio Models (ASR)**
+This agent requires an Audio-to-Text capability. You can connect any supported provider in Dify.
+
+*   **Provider:** Choose your preferred provider (e.g., **Google / Gemini**, **OpenAI**, etc.).
+*   **Model Type:** `Speech2Text`.
+*   **Setup:** Follow the on-screen instructions in Dify to enter your API Key for the chosen provider.
+    *   *Note: This workflow logic handles audio processing via the configured model.*
 
 ---
 
 ## **Part 3: Workflow Architecture**
 
+The agent follows a structured pipeline to validate and analyze submissions.
+
 ### **Phase A: The Gatekeeper (Validation)**
-1.  **Start Node:**
-    * Inputs: `title`, `description`, `submission_type`, `file_upload`.
-2.  **LLM Node (Metadata Validator):**
-    * **Prompt:** Checks for typos, missing fields, and valid locations.
-    * **Output:** JSON Object.
-3.  **Code Node (JSON Parser):**
-    * **Function:** Cleans the JSON and assigns a status (`Valid`, `Fixed`, `Rejected`).
-    * **Code Snippet:**
+Before any processing, the agent validates the input.
+1.  **Start Node:** Collects specific metadata (`title`, `description`, `location`, `rights`).
+2.  **LLM Validator:** Checks for typos, missing fields, and logical consistency.
+3.  **Router:**
+    *   If **Valid/Fixed:** Proceeds to processing.
+    *   If **Rejected:** Stops immediately with an error reason.
 
-```python
-        import json, re
-        def main(arg1: str) -> dict:
-            clean_text = str(arg1).replace("```json", "").replace("```", "").strip()
-            # ... (Full parsing logic)
-            return {"status": status, "reason": reason, ...}
-```
+### **Phase B: Media Extraction & Routing**
+The workflow directs traffic based on the `submission_type`:
 
-4.  **IF/ELSE (Status Router):**
-    * **IF** `status` IN `['Valid', 'Fixed']` → **Proceed**.
-    * **ELSE** → **Stop** (End Node with error message).
-
-### **Phase B: Media Extraction**
-The **"Media Splitter" (IF/ELSE)** directs traffic based on `submission_type`:
-
-* **Path 1: Audio**
-    * **Node:** Speech-to-Text
-    * **Model:** `whisper-1` (via OpenAI-Compatible provider)
-    * **Input:** `file_upload`
-* **Path 2: Image**
-    * **Node:** LLM
-    * **Model:** `llava` (via Ollama)
-    * **Prompt:** "Describe this image in detail, focusing on mood and text."
-* **Path 3: Text**
-    * Pass-through (No processing needed).
+*   **Audio Path:**
+    *   **Action:** Uses the connected **ASR Model** (e.g., Gemini Flash Lite) to transcribe audio.
+    *   **Output:** Transcribed text.
+*   **Image Path:**
+    *   **Action:** Uses a **Local Vision Model** (via Ollama) to analyze the image.
+    *   **Prompt:** extracting text, describing visual elements, and mood.
+*   **Text Path:**
+    *   **Action:** direct pass-through for analysis.
 
 ### **Phase C: Final Analysis**
-1.  **Variable Aggregator:**
-    * Combines outputs from Audio, Image, and Text paths into one variable: `actual_content`.
-2.  **LLM Node (Sentiment Tagger):**
-    * **Model:** `gemma2:4b`
-    * **Input:** `actual_content` AND `ai_corrected_title`.
-    * **Prompt:** "Analyze the sentiment of the content and check if it matches the title."
-3.  **End Node:**
-    * Returns final tags and consistency scores to the user.
+1.  **Aggregator:** Combines the "Original Content" (extracted from Audio/Image/Text) with the "Corrected Metadata".
+2.  **Sentiment Tagger:** Uses a **Local LLM** to:
+    *   Analyze the sentiment (Positive/Negative/Neutral).
+    *   Verify consistency between the Title and the Content.
+3.  **Output:** Returns the final validation status, tags, and consistency report.
 
 ---
 
@@ -122,7 +109,5 @@ The **"Media Splitter" (IF/ELSE)** directs traffic based on `submission_type`:
 | Issue | Cause | Solution |
 | :--- | :--- | :--- |
 | **Connection Refused** | Dify cannot see `localhost`. | Use the Docker Bridge IP: `http://172.17.0.1` instead of `127.0.0.1`. |
-| **404 Not Found (Whisper)** | Double `/v1` in URL. | Edit Dify Provider settings. Remove `/v1` from the end of the URL. |
-| **Ollama Connection Failed** | Ollama blocked by default. | Ensure `OLLAMA_HOST=0.0.0.0` is set in systemd service (See Part 1). |
-| **"Model Not Found"** | Model missing in Ollama. | Run `ollama list`. If missing, run `ollama pull gemma2:4b`. |
+| **"Model Not Found"** | Model missing in Ollama. | Run `ollama list`. If missing, run `ollama pull <model_name>`. |
 | **Docker IP Change** | Custom network config. | Run `ip addr show docker0` to find your specific gateway IP. |
