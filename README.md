@@ -1,7 +1,12 @@
-# 📘 Corpus Compliance & Sentiment Agent
+# 📘 Corpus Compliance Agent
 
-This document outlines the setup, configuration, and workflow architecture for the **Corpus Compliance Agent**. This agent validates metadata, processes media (Audio/Image), and analyzes sentiment using **Dify** (Logic & Orchestration) and **LLMs** (Local & Cloud).
+This document outlines the setup, configuration, and workflow architecture for the **Corpus Compliance Agent**. This agent validates metadata, processes media (Audio/Image), and analyzes sentiment using **Dify** (Logic & Orchestration) and **LLMs** (Local & Cloud). 
 
+**Note:** This workflow is currently in the alpha stage and will be tested extensively to evaluate the performance of different models within the workflow. As part of incorporating AI-based review processes for Corpus Reviews, it will operate in addition to the existing Basic Machine Validation and subsequent Human review processes.
+
+Future releases are planned to incorporate deeper contextual analysis of submissions, enabling automated refinement and correction of submitted metadata fields (Title, Description, Location, and Release Rights).
+
+All AI-based reviews will be clearly tagged as AI-assisted review, in addition to the existing review classifications.
 ---
 
 ## **Part 1: System Prerequisites (Linux)**
@@ -87,8 +92,8 @@ Before any processing, the agent validates the input.
 The workflow directs traffic based on the `submission_type`:
 
 *   **Audio Path:**
-    *   **Action:** Uses the connected **ASR Model** (e.g., Gemini Flash Lite) to transcribe audio.
-    *   **Output:** Transcribed text.
+    *   **Action:** Uses the connected **ASR Model** through the ASR node to transcribe audio.
+    *   **Output:** Transcribed text with STT and Speaker Diarization.
 *   **Image Path:**
     *   **Action:** Uses a **Local Vision Model** (via Ollama) to analyze the image.
     *   **Prompt:** extracting text, describing visual elements, and mood.
